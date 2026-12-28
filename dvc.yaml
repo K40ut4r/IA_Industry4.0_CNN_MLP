@@ -1,0 +1,18 @@
+# Reproducible pipeline. Run with:  dvc repro
+# The raw dataset (Mendeley V3, an immutable, DOI-versioned release) lives outside Git and DVC's cache.
+# data/raw must point to it (see README, "Getting the data"). filelist.csv stands in for the folder:
+# hashing 10.6 GB on every run would be slow, and the real-data test re-checks all files.
+stages:
+  audit:
+    cmd: python -m machinaiq.data.audit
+    deps:
+      - data/raw/filelist.csv
+      - src/machinaiq/data
+      - configs/data.yaml
+    params:
+      - audit
+    outs:
+      - data/interim/run_index.parquet
+    metrics:
+      - reports/audit_summary.json:
+          cache: false

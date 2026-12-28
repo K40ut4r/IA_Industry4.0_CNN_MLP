@@ -25,7 +25,37 @@ MachinaIQ is a decision-support platform for CNC milling. It estimates tool flan
 
 This is **controlled experimental data collected on production machines**, not unrestricted shop-floor data: one material, one tool model, one set of process parameters. Conclusions are limited to that setting.
 
-The dataset is not stored in Git.
+The dataset is not stored in Git. The first-pass audit is in [docs/E0_data_audit.md](docs/E0_data_audit.md). In particular, only about 120–220 of the 6,418 wear labels are direct measurements; the rest are interpolated.
+
+## Getting started
+
+```bash
+conda env create -f environment.yml
+conda activate machinaiq
+pip install -e ".[dev,pipeline]"
+```
+
+**Getting the data.** Download *Download All* (9.08 GB) from the [Mendeley page](https://data.mendeley.com/datasets/zpxs87bjt8/3) and extract it so that `filelist.csv` and the `.h5` files sit in one folder. Then point `data/raw` at that folder:
+
+```powershell
+# Windows (directory junction)
+New-Item -ItemType Junction -Path data\raw -Target "D:\path\to\hannover_milling_v3"
+```
+
+```bash
+# Linux / macOS
+ln -s /path/to/hannover_milling_v3 data/raw
+```
+
+Alternatively, set `MACHINAIQ_RAW_DIR` to the folder.
+
+**Run the pipeline and tests.**
+
+```bash
+dvc repro                                  # E0 audit -> data/interim/run_index.parquet, reports/audit_summary.json
+pytest                                     # unit + data-validation tests on a synthetic miniature
+MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on the real data
+```
 
 ## Evaluation principles
 

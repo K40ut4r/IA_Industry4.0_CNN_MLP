@@ -1,0 +1,9 @@
+# Pipeline parameters tracked by DVC. Dataset facts live in configs/data.yaml.
+data:
+  # Extracted dataset, relative to the repo root. Set MACHINAIQ_RAW_DIR to use a folder elsewhere.
+  raw_dir: data/raw
+
+audit:
+  # A new workpiece layer starts when the mean tool X position jumps back by more than this (mm).
+  layer_reset_mm: 50.0
+  workers: 6

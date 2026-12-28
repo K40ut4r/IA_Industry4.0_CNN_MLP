@@ -1,0 +1,17 @@
+# Local development environment (Windows/Linux).
+#   conda env create -f environment.yml && conda activate machinaiq && pip install -e ".[dev,pipeline]"
+# OpenBLAS is pinned on purpose: on this project's Windows machine, MKL 2026.3 crashed on any
+# matrix product (0xc06d007f, a delay-loaded DLL that was not found).
+name: machinaiq
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pyarrow
+  - scipy
+  - h5py
+  - matplotlib
+  - libblas=*=*openblas
+  - pip
