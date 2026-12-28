@@ -1,0 +1,35 @@
+# Data never goes into Git (tracked with DVC instead)
+data/raw/
+data/interim/
+data/processed/
+*.h5
+*.hdf5
+*.zip
+
+# Experiment outputs
+mlruns/
+mlartifacts/
+artifacts/
+reports/generated/
+*.pt
+*.pkl
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# Notebooks / editors / OS
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
