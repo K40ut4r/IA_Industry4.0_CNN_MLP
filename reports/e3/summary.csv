@@ -1,0 +1,12 @@
+protocol,model,input_set,folds,layer_mae_mean,layer_mae_std,layer_mae_worst,layer_rmse_mean,run_mae_mean,abs_bias_mean,eol_layer_mae_mean,eol_layer_bias_mean,folds_beating_time_ref
+leave_one_machine_out,random_forest,force,3,12.51,8.62,22.32,15.9,12.94,9.95,14.76,-2.91,1
+leave_one_machine_out,time_only,time,3,14.4,8.16,23.69,20.03,14.45,13.63,24.4,-6.55,0
+leave_one_machine_out,cnn,both,3,14.75,3.57,17.2,18.29,15.13,6.69,23.86,-3.32,1
+leave_one_machine_out,cnn,force,3,15.69,1.27,16.67,18.74,15.87,8.45,24.31,-12.07,1
+leave_one_machine_out,cnn,controller,3,37.84,13.83,50.35,41.66,38.04,36.72,45.4,-33.61,1
+leave_one_tool_out,time_per_machine,time+machine,9,3.72,1.62,7.17,4.59,3.77,2.75,5.54,0.18,0
+leave_one_tool_out,random_forest,force,9,6.27,3.72,14.72,7.9,6.82,4.01,8.54,-2.78,1
+leave_one_tool_out,cnn,controller,9,8.41,4.3,16.48,10.08,8.74,6.36,10.61,-4.74,0
+leave_one_tool_out,cnn,both,9,8.77,5.21,16.85,10.88,9.08,6.33,14.67,-7.33,2
+leave_one_tool_out,time_only,time,9,9.28,2.61,12.26,12.99,9.33,8.12,14.42,-11.68,1
+leave_one_tool_out,cnn,force,9,10.19,6.19,22.6,12.49,10.38,8.19,16.07,-10.51,0

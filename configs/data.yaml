@@ -1,0 +1,57 @@
+# Facts about the Hannover milling dataset (Mendeley V3), established in docs/E0_data_audit.md.
+# Code reads these; nothing here is a tunable hyperparameter (those live in params.yaml).
+
+dataset:
+  name: hannover_milling_v3
+  doi: 10.17632/zpxs87bjt8.3
+  article_doi: 10.1016/j.dib.2023.109574
+  licence: CC-BY-4.0
+  n_files: 6418
+  # The HDF5 attribute says "min"; the article (table 1) and the data (4 s per ~4.4 s run) say seconds.
+  contact_time_unit: s
+  wear_unit: um
+  wear_measurement_uncertainty_um: 5
+
+design:
+  machines:
+    1: { tools: [1, 2, 3], tool_batch: A, model: DMG Mori Milltap 700, control: Sinumerik 840D sl, feed_drive: ball_screw }
+    2: { tools: [4, 5, 6], tool_batch: B, model: DMG Mori HSC 30 linear, control: Sinumerik 840D sl, feed_drive: linear }
+    3: { tools: [7, 8, 9], tool_batch: A, model: DMG Mori HSC 55 linear, control: Heidenhain iTNC 530, feed_drive: linear }
+  runs_per_layer: 29
+  known_issues:
+    aliasing: { machines: [2], signals: [force_axis_x, force_axis_y, force_axis_z, torque_spindle] }
+    coordinate_rotation: { tools: [7, 8], signals: [position_control_deviation_axis_x, position_control_deviation_axis_y, force_axis_x, force_axis_y] }
+    missing_initial_runs: { tools: [8] }
+    sensor_controller_misalignment_s: 0.1
+
+sampling_hz:
+  machine: 500
+  sensor: 25000
+
+signals:
+  # Dynamometer, available on every machine.
+  force: [force_sensor_x, force_sensor_y, force_sensor_z]
+  # Controller signals recorded on every machine (usable for cross-machine controller-only models).
+  controller_common: [torque_spindle, position_control_deviation_axis_x, position_control_deviation_axis_y]
+  # Machine-specific feed-drive channels: different physical quantities, never pooled as one feature.
+  controller_specific:
+    1: [torque_axis_x, torque_axis_y, torque_axis_z]
+    2: [force_axis_x, force_axis_y, force_axis_z]
+    3: [force_axis_x, force_axis_y, force_axis_z]
+  # Geometry, not condition: segmentation only, never a model feature.
+  position: [tool_position_x, tool_position_y, tool_position_z]
+
+leakage:
+  # Never allowed as model inputs (labels, time proxies, identifiers, geometry).
+  forbidden_feature_columns:
+    - wear
+    - cumulated_tool_contact_time
+    - run
+    - layer
+    - filename
+    - machine
+    - tool
+    - tool_batch
+  forbidden_feature_prefixes:
+    - tool_position_
+    - time_

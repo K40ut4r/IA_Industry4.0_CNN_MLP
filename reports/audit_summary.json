@@ -1,0 +1,95 @@
+{
+  "n_runs": 6418,
+  "n_tools": 9,
+  "n_machines": 3,
+  "n_layers": 222,
+  "runs_per_layer": {
+    "9": 1,
+    "29": 221
+  },
+  "files_with_nan": 0,
+  "non_increasing_time_samples": 0,
+  "per_tool": [
+    {
+      "machine": 1,
+      "tool": 1,
+      "runs": 609,
+      "layers": 21,
+      "contact_time_s_max": 3458,
+      "wear_min_um": 3,
+      "wear_max_um": 158
+    },
+    {
+      "machine": 1,
+      "tool": 2,
+      "runs": 609,
+      "layers": 21,
+      "contact_time_s_max": 3418,
+      "wear_min_um": 3,
+      "wear_max_um": 145
+    },
+    {
+      "machine": 1,
+      "tool": 3,
+      "runs": 638,
+      "layers": 22,
+      "contact_time_s_max": 3646,
+      "wear_min_um": 3,
+      "wear_max_um": 152
+    },
+    {
+      "machine": 2,
+      "tool": 4,
+      "runs": 928,
+      "layers": 32,
+      "contact_time_s_max": 5171,
+      "wear_min_um": 3,
+      "wear_max_um": 149
+    },
+    {
+      "machine": 2,
+      "tool": 5,
+      "runs": 928,
+      "layers": 32,
+      "contact_time_s_max": 5172,
+      "wear_min_um": 3,
+      "wear_max_um": 148
+    },
+    {
+      "machine": 2,
+      "tool": 6,
+      "runs": 928,
+      "layers": 32,
+      "contact_time_s_max": 5181,
+      "wear_min_um": 3,
+      "wear_max_um": 147
+    },
+    {
+      "machine": 3,
+      "tool": 7,
+      "runs": 609,
+      "layers": 21,
+      "contact_time_s_max": 3439,
+      "wear_min_um": 3,
+      "wear_max_um": 153
+    },
+    {
+      "machine": 3,
+      "tool": 8,
+      "runs": 560,
+      "layers": 20,
+      "contact_time_s_max": 3473,
+      "wear_min_um": 34,
+      "wear_max_um": 150
+    },
+    {
+      "machine": 3,
+      "tool": 9,
+      "runs": 609,
+      "layers": 21,
+      "contact_time_s_max": 3449,
+      "wear_min_um": 3,
+      "wear_max_um": 160
+    }
+  ]
+}

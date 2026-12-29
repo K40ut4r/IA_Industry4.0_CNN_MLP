@@ -1,0 +1,125 @@
+# MachinaIQ — Industrial Process Intelligence Platform
+
+*From industrial sensor data to explainable operational decisions.*
+
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection) and E8 (early-run recalibration) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+
+MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
+
+## Central question
+
+**Do sensor-based models provide useful information about tool wear beyond what an engineer already knows from elapsed cutting time, and does that still hold on a machine the model has never seen?**
+
+- **RQ1, predictive performance:** how accurately can classical ML and deep learning models estimate flank wear (VB) from process signals?
+- **RQ2, cross-machine generalization (primary):** how does performance change on a machine excluded entirely from training?
+- **RQ3, cross-tool generalization:** how well do models generalize to unseen milling cutters?
+- **Sensor efficiency:** can signals that the machine controller already records (500 Hz) match models built on a dedicated force dynamometer (25 kHz)?
+
+## Data
+
+[Multivariate time series data of milling processes with varying tool wear and machine tools](https://doi.org/10.17632/zpxs87bjt8.3) (Stiehl, Leibniz Universität Hannover, Mendeley Data V3, CC BY 4.0; article: [doi:10.1016/j.dib.2023.109574](https://doi.org/10.1016/j.dib.2023.109574)).
+
+- Nine solid-carbide end mills worn from new to end of life (VB ≈ 150 µm), shoulder milling of cast iron.
+- Three 5-axis milling centres of similar size, with identical set-ups and process parameters.
+- Signals: dynamometer process forces (25 kHz); spindle and feed-drive force/torque and position-control deviation from the controller (500 Hz).
+
+This is **controlled experimental data collected on production machines**, not unrestricted shop-floor data: one material, one tool model, one set of process parameters. Conclusions are limited to that setting.
+
+The dataset is not stored in Git. The first-pass audit is in [docs/E0_data_audit.md](docs/E0_data_audit.md). In particular, only about 120–220 of the 6,418 wear labels are direct measurements; the rest are interpolated.
+
+## Getting started
+
+```bash
+conda env create -f environment.yml
+conda activate machinaiq
+pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU build (CPU: .../whl/cpu)
+pip install -e ".[dev,ml,dl,tracking,pipeline]"
+```
+
+**Getting the data.** Download *Download All* (9.08 GB) from the [Mendeley page](https://data.mendeley.com/datasets/zpxs87bjt8/3) and extract it so that `filelist.csv` and the `.h5` files sit in one folder. Then point `data/raw` at that folder:
+
+```powershell
+# Windows (directory junction)
+New-Item -ItemType Junction -Path data\raw -Target "D:\path\to\hannover_milling_v3"
+```
+
+```bash
+# Linux / macOS
+ln -s /path/to/hannover_milling_v3 data/raw
+```
+
+Alternatively, set `MACHINAIQ_RAW_DIR` to the folder.
+
+**Run the pipeline and tests.**
+
+```bash
+dvc repro                                  # E0 audit -> data/interim/run_index.parquet, reports/audit_summary.json
+pytest                                     # unit + data-validation tests on a synthetic miniature
+MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on the real data
+```
+
+## Evaluation principles
+
+- **Grouped validation only.** Leave-one-tool-out and leave-one-machine-out, never random splits of measurements. Windows cut from one run never appear on both sides of a split.
+- **The test set never informs a decision** (features, hyperparameters, thresholds).
+- **Mandatory time-only baseline.** Cumulative contact time and the run index are encoded in the file names and are excluded from model features. A time-only model is the bar that sensor models have to beat.
+- **Measured vs. interpolated labels are kept apart.** The main evaluation uses directly measured wear.
+- **Per-fold reporting.** Three machines give three folds, so every fold is reported with its sample counts. Nothing is claimed about machines in general.
+- **Uncertainty is measured, not promised.** Coverage of conformal intervals is checked on the held-out machine.
+- **Unflattering results are reported.** An anomaly is not a failure, and a feature attribution is not a cause.
+
+## Results so far
+
+**E1, classical models** ([full report](docs/E1_classical_results.md)), layer-level MAE in µm:
+
+- **Known machine (leave-one-tool-out):** elapsed time, fitted per machine, reaches 3.7 µm and beats every sensor model (the best, Random Forest on force features, reaches 6.3 µm). The labels between measurements are themselves interpolated over time, which favours time-based predictors.
+- **Unseen machine (leave-one-machine-out):** no method transfers reliably. Time-only fails on M2 (23.7 µm, whose tools lasted about 50% longer); force models fix M2 (6.2 µm) but overestimate on M3 (22.3 µm).
+- **End of life (VB ≥ 100 µm) on an unseen machine:** force features beat time-only on all three held-out machines (12–20 vs. 20–27 µm). They are the more useful evidence where inspection decisions are made, but the errors are still large.
+- **Controller-only models do not transfer across machines without calibration** (errors of ±50 µm).
+
+**E2 and E3, neural networks** ([full report](docs/E2_E3_neural_results.md)):
+
+- **Neither the MLP (on the same features) nor the 1D CNN (on raw force and controller windows) beats E1's Random Forest**: 7.6 vs. 6.3 µm at best on a known machine, 14.8 vs. 12.5 µm on an unseen machine.
+- **The CNN is more even across unseen machines** (16.7 / 14.3 / 16.1 µm on M1 / M2 / M3 vs. 9.1 / 6.2 / 22.3 for Random Forest), so its worst case is better, but with three machines that is not an established advantage.
+- **At end of life on an unseen machine the networks are no better than time-only** (22–24 vs. 24 µm), while Random Forest on force features is (15 µm).
+- **The bottleneck is the shift between machines, not model capacity.** Raw signals did not recover what the engineered features missed.
+
+**E6, unfamiliar-machine detection** ([full report](docs/E6_unfamiliar_results.md)):
+
+- **A new machine is detected from its first layer.** Isolation Forest on controller features flags 99–100% of the runs of every held-out machine, with 1.3% false alarms on new tools of known machines. Controller signals mostly describe the machine: that stops them from transferring, and it makes them a reliable machine fingerprint.
+- **"Unfamiliar" is not "wrong".** The warning fires on all three new machines, including the two where the force-based model is accurate. It means "new machine, verify with a measurement", not "the prediction is wrong".
+- **Within a machine, the score barely tracks the prediction error** (correlations −0.36 to +0.61). The force-based score fired mainly on the one machine where the force model failed (M3), but only under a threshold revised after seeing results. That is a hypothesis to test on new data, not a finding.
+- **Calibrating the threshold on one validation tool was unreliable** (thresholds varied about 5×). Pooling held-out scores from all training tools fixed it. That revision is reported as post hoc, next to the pre-registered result.
+
+**E8, early-run recalibration on a new machine** ([full report](docs/E8_recalibration_results.md)):
+
+- **A few early measurements do not fix a new machine. They make the sensor models worse** (one measured layer: 12.5 → 19.0 µm). The error depends on the wear level, so it is not a constant offset.
+- **Once the first tool has been measured to VB ≈ 75 µm**, rescaling the known machines' time curve gives 8.4 µm on the machine's other tools, better than any uncorrected model, with no sensor at all.
+- **One fully measured tool beats everything:** its time curve gives 4.3 µm on the other tools. Recalibration barely helps the sensor models (Random Forest on force about 10 µm, M3 stays at 16–17 µm).
+- Under one constant process per machine, the reliable route on a new machine is a **measured tool-life curve**. Sensor predictions remain a secondary signal, most useful at end of life.
+
+## Planned experiments
+
+| ID | Experiment |
+|---|---|
+| E0 | Dataset audit: files, signals, tools per machine, tool batch vs. machine, measured vs. interpolated labels, temporal ordering |
+| E1 | Time-only baseline; Random Forest, XGBoost and SVR on engineered features |
+| E2 | MLP on engineered features |
+| E3 | 1D CNN on raw signal windows |
+| — | Every model is evaluated with both protocols (cross-tool, cross-machine) and three input sets (force, controller-only, both) |
+| E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
+| E7 | Explainability (SHAP) |
+| E8 | Early-run recalibration on a new machine |
+| E9 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |
+
+## Scope change: MATWI → Hannover
+
+MATWI (KU Leuven, images plus sensors, 17 tools) was selected first, to study image and signal fusion. In December 2026 every dataset page and file on the KU Leuven RDR redirected to a KU Leuven institutional login, so the data could not be obtained. The project switched to the openly available Hannover dataset, which has no images but does make cross-machine evaluation possible. **Out of scope as a result:** the image CNN, image + signal fusion, Grad-CAM and wear-type classification. No wear-type target is invented for Hannover.
+
+## Legacy
+
+The previous version of this repository (an AI4I 2020 MLP and a Kaggle casting-defect CNN) is preserved at tag [`v0-legacy`](../../tree/v0-legacy). It was removed for these reasons:
+
+- The AI4I script kept the failure-mode columns (TWF, HDF, PWF, OSF, RNF) as inputs. Those columns define the `Machine failure` target, so the model was given the answer.
+- It used a random split and reported accuracy on a target with about 3% positives.
+- The casting notebook depended on a local dataset path that was not in the repository.

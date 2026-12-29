@@ -1,0 +1,78 @@
+# Pipeline parameters tracked by DVC. Dataset facts live in configs/data.yaml.
+data:
+  # Extracted dataset, relative to the repo root. Set MACHINAIQ_RAW_DIR to use a folder elsewhere.
+  raw_dir: data/raw
+
+audit:
+  # A new workpiece layer starts when the mean tool X position jumps back by more than this (mm).
+  layer_reset_mm: 50.0
+  workers: 6
+
+features:
+  workers: 6
+
+e1:
+  # Fixed, documented hyperparameters: E1 does no tuning, so no fold's test data can influence them.
+  seed: 42
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  models:
+    random_forest: { n_estimators: 300, min_samples_leaf: 5, max_features: 0.5 }
+    xgboost: { n_estimators: 400, max_depth: 4, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8 }
+    svr: { C: 30.0, epsilon: 2.0, gamma: scale }
+
+windows:
+  workers: 6
+  force_windows: 8      # per run
+  force_length: 1000    # samples at 5 kHz = 0.2 s, about 106 tooth passes
+  ctrl_windows: 3       # per run
+  ctrl_length: 512      # samples at 500 Hz, about 1 s
+
+e2:
+  # MLP on the E1 features. Fixed hyperparameters; early stopping on an inner validation tool.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  hidden: [128, 64]
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 200
+  patience: 15
+  seeds: 5
+
+e3:
+  # 1D CNN on raw windows. Fixed hyperparameters; early stopping on an inner validation tool.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  dropout: 0.2
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 40
+  patience: 6
+  seed: 0
+
+e6:
+  # Unfamiliarity detectors. Threshold = quantile of scores on the inner validation tool (a new tool of
+  # a known machine), so the test fold never sets it. Fixed settings, no tuning.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  detectors: [mahalanobis, knn, isolation_forest]
+  # inner_tool: pre-registered (one inner validation tool). cv_tools: added after seeing that result;
+  # see docs/E6_unfamiliar_results.md.
+  threshold_modes: [inner_tool, cv_tools]
+  quantile: 0.95
+  knn_k: 10
+  if_n_estimators: 200
+  seed: 42
+
+e8:
+  # Early-run recalibration on the held-out machine from the first n measured layers of one tool.
+  # Base predictions are E1/E3 leave-one-machine-out predictions (not retrained). Fixed settings.
+  bases:
+    - {source: e1, model: random_forest, input_set: force}
+    - {source: e1, model: random_forest, input_set: controller}
+    - {source: e1, model: time_only, input_set: time}
+    - {source: e3, model: cnn, input_set: force}
+  methods: [none, offset, linear, time_from_calibration]
+  # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
+  n_layers: [1, 2, 4, 8, 12, 16, 20, all]
