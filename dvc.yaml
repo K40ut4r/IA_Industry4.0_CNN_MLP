@@ -313,3 +313,45 @@ stages:
           cache: false
       - reports/e4/torque_spectrum.png:
           cache: false
+
+  e5_sensor_comparison:
+    cmd: python -m machinaiq.pipelines.e5_sensor_comparison
+    deps:
+      - reports/e1/fold_metrics.csv
+      - reports/e2/fold_metrics.csv
+      - reports/e3/fold_metrics.csv
+      - reports/e6/summary.csv
+      - reports/e9/threshold_summary.csv
+      - data/processed/e9_draws.parquet
+      - src/machinaiq/pipelines/e5_sensor_comparison.py
+      - src/machinaiq/analysis/sensor_comparison.py
+      - configs/sensor_deployment.yaml
+    params:
+      - e5
+    outs:
+      - reports/e5/config_summary.csv:
+          cache: false
+      - reports/e5/paired_input_sets.csv:
+          cache: false
+      - reports/e5/best_per_fold.csv:
+          cache: false
+      - reports/e5/label_robustness.csv:
+          cache: false
+      - reports/e5/threshold_timing.csv:
+          cache: false
+      - reports/e5/detection.csv:
+          cache: false
+      - reports/e5/scorecard.csv:
+          cache: false
+      - reports/e5/deployment.csv:
+          cache: false
+
+
+  e5_plots:
+    cmd: python scripts/plot_e5.py
+    deps:
+      - reports/e5/config_summary.csv
+      - scripts/plot_e5.py
+    outs:
+      - reports/e5/sensor_configurations.png:
+          cache: false

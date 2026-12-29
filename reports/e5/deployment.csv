@@ -1,0 +1,4 @@
+input_set,features,hardware,rate_hz,on_all_three_machines,notes
+force,22,3-axis table dynamometer under the workpiece (external sensor),25000,True,same sensor on every machine; must be mounted in the work area; not part of a standard machine
+controller,18,"none added: CNC drive data (spindle torque, XY position-control deviation)",500,True,only these channels are common to the Sinumerik and Heidenhain controllers; feed-drive channels differ by machine; M2 recorded with the anti-alias filter off
+both,40,dynamometer plus CNC data acquisition,25000 + 500,True,"two acquisition chains; aligned only to about 100 ms, so run-level fusion only"

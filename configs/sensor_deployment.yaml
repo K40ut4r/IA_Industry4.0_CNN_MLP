@@ -1,0 +1,21 @@
+# What each sensor configuration needs on a machine (E5). Facts from the E0 audit and the dataset
+# article; no costs are estimated.
+configurations:
+- input_set: force
+  features: 22
+  hardware: 3-axis table dynamometer under the workpiece (external sensor)
+  rate_hz: 25000
+  on_all_three_machines: true
+  notes: same sensor on every machine; must be mounted in the work area; not part of a standard machine
+- input_set: controller
+  features: 18
+  hardware: 'none added: CNC drive data (spindle torque, XY position-control deviation)'
+  rate_hz: 500
+  on_all_three_machines: true
+  notes: only these channels are common to the Sinumerik and Heidenhain controllers; feed-drive channels differ by machine; M2 recorded with the anti-alias filter off
+- input_set: both
+  features: 40
+  hardware: dynamometer plus CNC data acquisition
+  rate_hz: 25000 + 500
+  on_all_three_machines: true
+  notes: two acquisition chains; aligned only to about 100 ms, so run-level fusion only

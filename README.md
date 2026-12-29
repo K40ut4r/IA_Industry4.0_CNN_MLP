@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E4 (cross-machine diagnostics), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E4 (cross-machine diagnostics), E5 (sensor configurations), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -92,6 +92,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **T7's Z force is 10.5 N lower than its sibling tools' at the same wear** (it reads as about 17 µm more worn), not because of a sensor zero offset. Across the 9 tools, the Z-force offset correlates at 0.83 with the Random Forest's bias on an unseen tool.
 - **M2's spindle-torque aliasing** is detectable at the predicted frequencies but small (under 4% of the power), and it is not what makes M2's torque different. M1 shows comparable aliasing-consistent lines.
 
+**E5, which sensor configuration to deploy** ([full report](docs/E5_sensor_configurations.md); consolidation of saved results, no model trained; ranking criteria fixed before running):
+
+- **Recommendation: a force dynamometer with the Random Forest for wear, and the controller data for detecting an unfamiliar machine, not for wear.** Force-only Random Forest has the best pre-registered rank sum: 12.5 µm on unseen machines, 6.3 µm on unseen tools.
+- **Adding controller features never helps measurably:** a tie on known machines (flips in up to 40% of label draws), worse for 4 of 5 models on unseen machines (by 3.7–7.7 µm).
+- **Controller-only fails on unseen machines** (23–46 µm) but is the best machine fingerprint (AUROC 0.97–1.00 in E6).
+- **Limits:** sensor models beat time-only on an unseen machine only on M2, whose tools last 1.6× longer. On a known machine, the sensor-free time curve per machine (3.7 µm) beats every configuration. MLP and CNN train on one tool fewer.
+
 **E6, unfamiliar-machine detection** ([full report](docs/E6_unfamiliar_results.md)):
 
 - **A new machine is detected from its first layer.** Isolation Forest on controller features flags 99–100% of the runs of every held-out machine, with 1.3% false alarms on new tools of known machines. Controller signals mostly describe the machine: that stops them from transferring, and it makes them a reliable machine fingerprint.
@@ -130,6 +137,7 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | E2 | MLP on engineered features |
 | E3 | 1D CNN on raw signal windows |
 | E4 | Cross-machine diagnostics: wear trajectories, signals at matched wear, error by wear level, sensor offsets, controller aliasing |
+| E5 | Sensor configuration comparison: force, controller, both, across models, protocols, machines and tools, with deployment considerations |
 | — | Every model is evaluated with both protocols (cross-tool, cross-machine) and three input sets (force, controller-only, both) |
 | E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
 | E7 | Explainability: SHAP and permutation importance of the Random Forest, stability across folds, and the source of each machine's bias |

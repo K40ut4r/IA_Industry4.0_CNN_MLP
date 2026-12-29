@@ -1054,3 +1054,127 @@ stages:
       hash: md5
       md5: 0e94f81a028656f841d558be19351322
       size: 86940
+  e5_sensor_comparison:
+    cmd: python -m machinaiq.pipelines.e5_sensor_comparison
+    deps:
+    - path: configs/sensor_deployment.yaml
+      hash: md5
+      md5: 992e987761a65dc178d622d516537fdf
+      size: 973
+    - path: data/processed/e9_draws.parquet
+      hash: md5
+      md5: fe8e50df81eb008fd1dc1c7593014ea0
+      size: 5964870
+    - path: reports/e1/fold_metrics.csv
+      hash: md5
+      md5: 1050033b8329644204f8c1c1003557ce
+      size: 15885
+    - path: reports/e2/fold_metrics.csv
+      hash: md5
+      md5: 648c5e4763221792424fab8bd271a5c7
+      size: 4246
+    - path: reports/e3/fold_metrics.csv
+      hash: md5
+      md5: bedc36b067acfe9c1d237cbb7388cc82
+      size: 4256
+    - path: reports/e6/summary.csv
+      hash: md5
+      md5: 61a4f35b3e5655e794fe815e8f05d0d7
+      size: 3874
+    - path: reports/e9/threshold_summary.csv
+      hash: md5
+      md5: 3e187b35ea63692041572749594636da
+      size: 2981
+    - path: src/machinaiq/analysis/sensor_comparison.py
+      hash: md5
+      md5: ba1039c13464b5312bc7d44e325893a2
+      size: 5750
+    - path: src/machinaiq/pipelines/e5_sensor_comparison.py
+      hash: md5
+      md5: a3bfbdd11663bd1f6f19b682b779c35e
+      size: 5020
+    params:
+      params.yaml:
+        e5:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          sensor_models:
+          - random_forest
+          - xgboost
+          - svr
+          - mlp
+          - cnn
+          time_references:
+            leave_one_tool_out:
+            - time_per_machine
+            - time+machine
+            leave_one_machine_out:
+            - time_only
+            - time
+          criteria:
+          - name: lomo_layer_mae
+            protocol: leave_one_machine_out
+            column: layer_mae_mean
+          - name: lomo_worst_machine
+            protocol: leave_one_machine_out
+            column: layer_mae_worst
+          - name: lomo_eol_mae
+            protocol: leave_one_machine_out
+            column: eol_mae_mean
+          - name: loto_layer_mae
+            protocol: leave_one_tool_out
+            column: layer_mae_mean
+    outs:
+    - path: reports/e5/best_per_fold.csv
+      hash: md5
+      md5: a4c213592ec78b0923cd7eb6dab9228b
+      size: 4177
+    - path: reports/e5/config_summary.csv
+      hash: md5
+      md5: 34c95e664b98fa37d2f3bf514da56d1c
+      size: 3390
+    - path: reports/e5/deployment.csv
+      hash: md5
+      md5: 9a6f4663944a434975c38d7c05311858
+      size: 644
+    - path: reports/e5/detection.csv
+      hash: md5
+      md5: b931c3de6970b9e63b3a3949a6475dec
+      size: 267
+    - path: reports/e5/label_robustness.csv
+      hash: md5
+      md5: ab84ac41affb36a063395451ba59edc9
+      size: 10625
+    - path: reports/e5/paired_input_sets.csv
+      hash: md5
+      md5: 79250c3b05af3d03748bc649405c1b7d
+      size: 4807
+    - path: reports/e5/scorecard.csv
+      hash: md5
+      md5: ac958de4bdaa50c819f87d82a0a737b1
+      size: 1158
+    - path: reports/e5/threshold_timing.csv
+      hash: md5
+      md5: 0f8845407f5d285d096f802f3a75d7d0
+      size: 2607
+  e5_plots:
+    cmd: python scripts/plot_e5.py
+    deps:
+    - path: reports/e5/config_summary.csv
+      hash: md5
+      md5: 34c95e664b98fa37d2f3bf514da56d1c
+      size: 3390
+    - path: scripts/plot_e5.py
+      hash: md5
+      md5: bee64e5e25a2442ffdb1ec6147baac6c
+      size: 2541
+    outs:
+    - path: reports/e5/sensor_configurations.png
+      hash: md5
+      md5: 112115643327bd0ac248f1c29dd62b05
+      size: 70653

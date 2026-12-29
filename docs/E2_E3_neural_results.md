@@ -6,7 +6,7 @@ The set-up, metrics and protocols are the same as in [E1](E1_classical_results.m
 
 ## Question
 
-Does a neural network, either on the same 41 engineered features (E2) or directly on raw signal windows (E3), predict wear better than E1's best model, and in particular does it transfer better to an unseen machine?
+Does a neural network, either on the same 40 engineered features as E1 (E2) or directly on raw signal windows (E3), predict wear better than E1's best model, and in particular does it transfer better to an unseen machine?
 
 ## Set-up
 
@@ -105,7 +105,7 @@ Longer patience changes little: the inner validation tool still prefers early ep
    - Random Forest, force: 14.8 µm EOL MAE, better than time-only (24.4) on all three machines.
    - Networks: 22–24 µm on force or both, about the same as time-only. The CNN on force underestimates M1 by 16.7 µm, i.e. it would report a worn tool as healthier than it is.
 4. **Controller-only signals still do not transfer across machines**, whatever the model: 37.8 µm (CNN) and 43.5 µm (MLP), with biases up to +90 µm (MLP on M1). Within a known machine they are competitive: the controller-only MLP (7.6 µm) is the best of the neural models on LOTO, and better than E1's controller-only trees (8.0–8.6 µm). This supports a sensor-efficiency use **with per-machine calibration**, which E8 will test, not as a drop-in cross-machine model.
-5. **Raw windows did not reveal information the 41 features missed.** In other words, the bottleneck is the shift between machines, not the model's capacity. The same pattern appears on LOTO, where tools T7–T9 (M3, with the rotated XY frame) are the hardest for every sensor model.
+5. **Raw windows did not reveal information the 40 features missed.** In other words, the bottleneck is the shift between machines, not the model's capacity. The same pattern appears on LOTO, where tools T7–T9 (M3, with the rotated XY frame) are the hardest for every sensor model.
 
 ## Threats to validity
 

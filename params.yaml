@@ -77,6 +77,23 @@ e8:
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
 
+e5:
+  # Consolidation of saved E1–E9 results by sensor configuration; trains nothing.
+  # Question: which sensor configuration gives the best balance of accuracy, cross-machine
+  # generalisation and deployment practicality? Criteria fixed before running: lower is better,
+  # unseen machine weighted 3:1 against unseen tool because cross-machine transfer is the primary RQ.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  sensor_models: [random_forest, xgboost, svr, mlp, cnn]
+  time_references:
+    leave_one_tool_out: [time_per_machine, time+machine]
+    leave_one_machine_out: [time_only, time]
+  criteria:
+    - { name: lomo_layer_mae, protocol: leave_one_machine_out, column: layer_mae_mean }
+    - { name: lomo_worst_machine, protocol: leave_one_machine_out, column: layer_mae_worst }
+    - { name: lomo_eol_mae, protocol: leave_one_machine_out, column: eol_mae_mean }
+    - { name: loto_layer_mae, protocol: leave_one_tool_out, column: layer_mae_mean }
+
 e4:
   # Diagnostic only: compares machines and tools at matched wear; trains no model. Uses e7.families.
   # Questions fixed before running:

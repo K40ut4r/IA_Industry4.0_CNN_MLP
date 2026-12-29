@@ -12,7 +12,7 @@ Date: 2026-12-29. Reproduce with `dvc repro` (stages `features`, `e1_classical`,
 - **Protocols:**
   - **Leave-one-tool-out** (LOTO): 9 folds. The test tool is unseen, but its machine is known through two sibling tools.
   - **Leave-one-machine-out** (LOMO): 3 folds. The test machine is entirely unseen. For M2, the tool batch is also unseen (batch B), so the M2 fold tests *new machine + new batch*.
-- **Features:** 41 per run, from the steady part of the cut.
+- **Features:** 41 computed per run, from the steady part of the cut; 40 are used as model inputs (22 force, 18 controller). The 41st, the tooth-pass frequency, is 531 Hz on every run and is excluded.
   - **Force:** dynamometer, rotation-invariant XY magnitude and Z. Statistics plus spectral shares around the tooth-pass frequency (estimated at 531 Hz on all machines).
   - **Controller:** spindle torque and XY position-deviation magnitude. Only the channels present on all three machines.
   - **Both:** the union.
