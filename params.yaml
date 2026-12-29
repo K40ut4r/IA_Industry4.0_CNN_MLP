@@ -64,3 +64,15 @@ e6:
   knn_k: 10
   if_n_estimators: 200
   seed: 42
+
+e8:
+  # Early-run recalibration on the held-out machine from the first n measured layers of one tool.
+  # Base predictions are E1/E3 leave-one-machine-out predictions (not retrained). Fixed settings.
+  bases:
+    - {source: e1, model: random_forest, input_set: force}
+    - {source: e1, model: random_forest, input_set: controller}
+    - {source: e1, model: time_only, input_set: time}
+    - {source: e3, model: cnn, input_set: force}
+  methods: [none, offset, linear, time_from_calibration]
+  # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
+  n_layers: [1, 2, 4, 8, 12, 16, 20, all]

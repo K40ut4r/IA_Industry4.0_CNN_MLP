@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN) and E6 (unfamiliar-machine detection) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection) and E8 (early-run recalibration) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -91,6 +91,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **Within a machine, the score barely tracks the prediction error** (correlations −0.36 to +0.61). The force-based score fired mainly on the one machine where the force model failed (M3), but only under a threshold revised after seeing results. That is a hypothesis to test on new data, not a finding.
 - **Calibrating the threshold on one validation tool was unreliable** (thresholds varied about 5×). Pooling held-out scores from all training tools fixed it. That revision is reported as post hoc, next to the pre-registered result.
 
+**E8, early-run recalibration on a new machine** ([full report](docs/E8_recalibration_results.md)):
+
+- **A few early measurements do not fix a new machine. They make the sensor models worse** (one measured layer: 12.5 → 19.0 µm). The error depends on the wear level, so it is not a constant offset.
+- **Once the first tool has been measured to VB ≈ 75 µm**, rescaling the known machines' time curve gives 8.4 µm on the machine's other tools, better than any uncorrected model, with no sensor at all.
+- **One fully measured tool beats everything:** its time curve gives 4.3 µm on the other tools. Recalibration barely helps the sensor models (Random Forest on force about 10 µm, M3 stays at 16–17 µm).
+- Under one constant process per machine, the reliable route on a new machine is a **measured tool-life curve**. Sensor predictions remain a secondary signal, most useful at end of life.
+
 ## Planned experiments
 
 | ID | Experiment |
@@ -102,7 +109,8 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | — | Every model is evaluated with both protocols (cross-tool, cross-machine) and three input sets (force, controller-only, both) |
 | E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
 | E7 | Explainability (SHAP) |
-| E8 | Transparent inspection-priority score (predicted wear, unfamiliarity, interval width) and early-run recalibration on a new machine |
+| E8 | Early-run recalibration on a new machine |
+| E9 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |
 
 ## Scope change: MATWI → Hannover
 

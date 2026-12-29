@@ -140,3 +140,28 @@ stages:
     outs:
       - reports/e6/lomo_unfamiliarity.png:
           cache: false
+
+  e8_recalibration:
+    cmd: python -m machinaiq.pipelines.e8_recalibration
+    deps:
+      - data/processed/e1_predictions.parquet
+      - data/processed/e3_predictions.parquet
+      - src/machinaiq/pipelines/e8_recalibration.py
+      - src/machinaiq/models/recalibration.py
+    params:
+      - e8
+    outs:
+      - data/processed/e8_predictions.parquet
+      - reports/e8/case_metrics.csv:
+          cache: false
+      - reports/e8/summary.csv:
+          cache: false
+
+  e8_plots:
+    cmd: python scripts/plot_e8.py
+    deps:
+      - reports/e8/summary.csv
+      - scripts/plot_e8.py
+    outs:
+      - reports/e8/recalibration_curve.png:
+          cache: false
