@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection) and E8 (early-run recalibration) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -61,11 +61,11 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 ## Evaluation principles
 
 - **Grouped validation only.** Leave-one-tool-out and leave-one-machine-out, never random splits of measurements. Windows cut from one run never appear on both sides of a split.
-- **The test set never informs a decision** (features, hyperparameters, thresholds).
+- **The test set never informs a decision** (features, hyperparameters, thresholds). One documented exception: E6's second threshold calibration was added after seeing the first one's results, and both are reported.
 - **Mandatory time-only baseline.** Cumulative contact time and the run index are encoded in the file names and are excluded from model features. A time-only model is the bar that sensor models have to beat.
-- **Measured vs. interpolated labels are kept apart.** The main evaluation uses directly measured wear.
+- **Interpolated labels are treated as a limitation, not hidden.** Most VB labels are interpolated between microscope measurements, and the dataset does not mark which runs were measured ([E0](docs/E0_data_audit.md), [E9](docs/E9_label_robustness.md)). Results are reported at layer level, and E9 checks how sensitive the conclusions are to label errors. That is a sensitivity analysis, not validation against measured values.
 - **Per-fold reporting.** Three machines give three folds, so every fold is reported with its sample counts. Nothing is claimed about machines in general.
-- **Uncertainty is measured, not promised.** Coverage of conformal intervals is checked on the held-out machine.
+- **Uncertainty is measured, not promised.** Prediction intervals (planned, E10) will have their coverage checked on the held-out machine.
 - **Unflattering results are reported.** An anomaly is not a failure, and a feature attribution is not a cause.
 
 ## Results so far
@@ -98,6 +98,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **One fully measured tool beats everything:** its time curve gives 4.3 µm on the other tools. Recalibration barely helps the sensor models (Random Forest on force about 10 µm, M3 stays at 16–17 µm).
 - Under one constant process per machine, the reliable route on a new machine is a **measured tool-life curve**. Sensor predictions remain a secondary signal, most useful at end of life.
 
+**E9, robustness to how the labels were made** ([full report](docs/E9_label_robustness.md)):
+
+- **Directly measured wear values cannot be identified** in the Hannover data: nothing in the files or the dataset article marks them. So there is no measured-only evaluation. Instead, the saved E1–E3 predictions are re-scored (no retraining) under simulated label errors, which are sensitivity scenarios, not a model of the microscope.
+- **The headline conclusions hold.** Under independent label errors up to σ = 5 µm, the best model never changes, and every pre-registered comparison keeps its sign, except two that were already ties. Time-per-machine's lead on a known machine is the most label-dependent result (3.7 → up to 6.9 µm), but it stays first in ≥ 99.5% of draws.
+- **Systematic per-tool label errors make the unseen-machine ranking less certain.** Random Forest on force stays best in 80.5% of draws.
+- **Time to reach 100 µm** (a decision metric): within 110 s of the label on a known machine (time-per-machine, about the label's own uncertainty). On an unseen machine, every force-based or combined model and time-only is 480–790 s off on average.
+
 ## Planned experiments
 
 | ID | Experiment |
@@ -110,7 +117,8 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
 | E7 | Explainability (SHAP) |
 | E8 | Early-run recalibration on a new machine |
-| E9 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |
+| E9 | Robustness of the conclusions to label construction (measured values are not identifiable) |
+| E10 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |
 
 ## Scope change: MATWI → Hannover
 

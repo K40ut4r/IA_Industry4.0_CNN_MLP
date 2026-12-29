@@ -76,3 +76,27 @@ e8:
   methods: [none, offset, linear, time_from_calibration]
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
+
+e9:
+  # Label-robustness re-scoring of the saved E1-E3 predictions (no retraining). The scenarios are
+  # sensitivity what-ifs, not a model of the microscope measurement process. "About 5 um" is not
+  # defined as a standard deviation in the dataset article, so several sigmas are scanned.
+  seed: 42
+  n_draws: 200
+  scenarios:
+    - {name: anchor_noise, sigmas: [1.0, 2.5, 5.0]}  # independent error at every layer boundary
+    - {name: tool_offset, sigmas: [2.5, 5.0]}  # one constant error per tool
+  threshold_um: 100  # time-to-threshold metric; same 100 um as the end-of-life definition
+  crossing_spread: {scenario: anchor_noise, sigma: 2.5}
+  # Comparisons fixed before running E9 (the conclusions stated in the E1, E2/E3 and E8 reports).
+  comparisons:
+    - {protocol: leave_one_tool_out, a: time_per_machine/time+machine, b: random_forest/force, folds: [mean], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: time_only/time, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: random_forest/controller, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: mlp/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: cnn/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: time_only/time, folds: [mean, M1, M2, M3], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: cnn/force, folds: [mean, M1, M2, M3], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: mlp/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: cnn/force, b: time_only/time, folds: [mean], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: random_forest/controller, folds: [mean], metrics: [layer_mae]}

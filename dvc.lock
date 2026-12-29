@@ -473,3 +473,171 @@ stages:
       hash: md5
       md5: 972efe79b27b3134e911397f3ba88db7
       size: 138263
+  e9_label_robustness:
+    cmd: python -m machinaiq.pipelines.e9_label_robustness
+    deps:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
+    - path: data/processed/e2_predictions.parquet
+      hash: md5
+      md5: 9bb95a684defb0f8937623ca947c0b86
+      size: 392965
+    - path: data/processed/e3_predictions.parquet
+      hash: md5
+      md5: 352c6e29190b523789633b4d7e06a8cf
+      size: 468775
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: reports/e1/fold_metrics.csv
+      hash: md5
+      md5: 1050033b8329644204f8c1c1003557ce
+      size: 15885
+    - path: reports/e2/fold_metrics.csv
+      hash: md5
+      md5: 648c5e4763221792424fab8bd271a5c7
+      size: 4246
+    - path: reports/e3/fold_metrics.csv
+      hash: md5
+      md5: bedc36b067acfe9c1d237cbb7388cc82
+      size: 4256
+    - path: src/machinaiq/analysis
+      hash: md5
+      md5: f46ed9a72de0a6ca62fa575e462e6c23.dir
+      size: 5553
+      nfiles: 2
+    - path: src/machinaiq/pipelines/e9_label_robustness.py
+      hash: md5
+      md5: da12bc4d5e866a3a8a5749d7017e253e
+      size: 12747
+    params:
+      params.yaml:
+        e9:
+          seed: 42
+          n_draws: 200
+          scenarios:
+          - name: anchor_noise
+            sigmas:
+            - 1.0
+            - 2.5
+            - 5.0
+          - name: tool_offset
+            sigmas:
+            - 2.5
+            - 5.0
+          threshold_um: 100
+          crossing_spread:
+            scenario: anchor_noise
+            sigma: 2.5
+          comparisons:
+          - protocol: leave_one_tool_out
+            a: time_per_machine/time+machine
+            b: random_forest/force
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+            - eol_layer_mae
+          - protocol: leave_one_tool_out
+            a: random_forest/force
+            b: time_only/time
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+          - protocol: leave_one_tool_out
+            a: random_forest/force
+            b: random_forest/controller
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+          - protocol: leave_one_tool_out
+            a: random_forest/force
+            b: mlp/force
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+          - protocol: leave_one_tool_out
+            a: random_forest/force
+            b: cnn/force
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+          - protocol: leave_one_machine_out
+            a: random_forest/force
+            b: time_only/time
+            folds:
+            - mean
+            - M1
+            - M2
+            - M3
+            metrics:
+            - layer_mae
+            - eol_layer_mae
+          - protocol: leave_one_machine_out
+            a: random_forest/force
+            b: cnn/force
+            folds:
+            - mean
+            - M1
+            - M2
+            - M3
+            metrics:
+            - layer_mae
+          - protocol: leave_one_machine_out
+            a: random_forest/force
+            b: mlp/force
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+          - protocol: leave_one_machine_out
+            a: cnn/force
+            b: time_only/time
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+            - eol_layer_mae
+          - protocol: leave_one_machine_out
+            a: random_forest/force
+            b: random_forest/controller
+            folds:
+            - mean
+            metrics:
+            - layer_mae
+    outs:
+    - path: data/processed/e9_draws.parquet
+      hash: md5
+      md5: fe8e50df81eb008fd1dc1c7593014ea0
+      size: 5964870
+    - path: reports/e9/comparisons.csv
+      hash: md5
+      md5: f78a7cf4e015d722bcf3d32b0e417b06
+      size: 12491
+    - path: reports/e9/fold_robustness.csv
+      hash: md5
+      md5: 43ed04bf8c74fe26a1b3701e6292943d
+      size: 99319
+    - path: reports/e9/model_robustness.csv
+      hash: md5
+      md5: d8a1e9753bd464ad95b57a2ed802c7e6
+      size: 19706
+    - path: reports/e9/ranking_stability.csv
+      hash: md5
+      md5: a70e165d0ecdca7fa756cac47f717489
+      size: 911
+    - path: reports/e9/threshold_crossing.csv
+      hash: md5
+      md5: c6579573496a7f59406351163676652e
+      size: 32649
+    - path: reports/e9/threshold_summary.csv
+      hash: md5
+      md5: 3e187b35ea63692041572749594636da
+      size: 2981

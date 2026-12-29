@@ -165,3 +165,32 @@ stages:
     outs:
       - reports/e8/recalibration_curve.png:
           cache: false
+
+  e9_label_robustness:
+    cmd: python -m machinaiq.pipelines.e9_label_robustness
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - data/processed/e2_predictions.parquet
+      - data/processed/e3_predictions.parquet
+      - reports/e1/fold_metrics.csv
+      - reports/e2/fold_metrics.csv
+      - reports/e3/fold_metrics.csv
+      - src/machinaiq/pipelines/e9_label_robustness.py
+      - src/machinaiq/analysis
+    params:
+      - e9
+    outs:
+      - data/processed/e9_draws.parquet
+      - reports/e9/model_robustness.csv:
+          cache: false
+      - reports/e9/fold_robustness.csv:
+          cache: false
+      - reports/e9/comparisons.csv:
+          cache: false
+      - reports/e9/ranking_stability.csv:
+          cache: false
+      - reports/e9/threshold_crossing.csv:
+          cache: false
+      - reports/e9/threshold_summary.csv:
+          cache: false
