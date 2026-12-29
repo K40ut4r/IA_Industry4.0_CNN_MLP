@@ -1,0 +1,4 @@
+input_set,configurations,lomo_auroc_min,lomo_auroc_max,lomo_run_alarm_min,lomo_run_alarm_max,loto_false_alarm_min,loto_false_alarm_max
+both,6,0.931,1.0,0.587,1.0,0.034,0.213
+controller,6,0.967,0.999,0.667,0.998,0.013,0.192
+force,6,0.708,0.904,0.121,0.716,0.039,0.229

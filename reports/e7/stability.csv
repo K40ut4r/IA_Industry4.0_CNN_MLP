@@ -1,0 +1,17 @@
+level,protocol,input_set,metric,top_k,n_folds,n_pairs,spearman_mean,spearman_min,topk_jaccard_mean,topk_jaccard_min
+feature,leave_one_machine_out,both,shap_share,5,3,3,0.539962,0.526642,0.25,0.25
+feature,leave_one_machine_out,both,perm_increase,5,3,3,-0.105128,-0.556285,0.263228,0.111111
+feature,leave_one_machine_out,force,shap_share,5,3,3,0.6198,0.546019,0.587302,0.428571
+feature,leave_one_machine_out,force,perm_increase,5,3,3,0.108978,-0.445511,0.369048,0.25
+feature,leave_one_tool_out,both,shap_share,5,9,36,0.855816,0.765854,0.698413,0.428571
+feature,leave_one_tool_out,both,perm_increase,5,9,36,0.145596,-0.498124,0.406966,0.111111
+feature,leave_one_tool_out,force,shap_share,5,9,36,0.868185,0.735743,0.753968,0.428571
+feature,leave_one_tool_out,force,perm_increase,5,9,36,0.315515,-0.182383,0.509921,0.25
+family,leave_one_machine_out,both,shap_share,2,3,3,0.409524,0.2,0.333333,0.333333
+family,leave_one_machine_out,both,perm_increase,2,3,3,0.428571,0.085714,0.555556,0.333333
+family,leave_one_machine_out,force,shap_share,2,3,3,0.733333,0.6,1.0,1.0
+family,leave_one_machine_out,force,perm_increase,2,3,3,0.733333,0.6,1.0,1.0
+family,leave_one_tool_out,both,shap_share,2,9,36,0.895238,0.6,1.0,1.0
+family,leave_one_tool_out,both,perm_increase,2,9,36,0.753968,0.314286,0.851852,0.333333
+family,leave_one_tool_out,force,shap_share,2,9,36,0.922222,0.8,1.0,1.0
+family,leave_one_tool_out,force,perm_increase,2,9,36,0.9,0.8,1.0,1.0

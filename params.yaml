@@ -76,3 +76,96 @@ e8:
   methods: [none, offset, linear, time_from_calibration]
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
+
+e5:
+  # Consolidation of saved E1–E9 results by sensor configuration; trains nothing.
+  # Question: which sensor configuration gives the best balance of accuracy, cross-machine
+  # generalisation and deployment practicality? Criteria fixed before running: lower is better,
+  # unseen machine weighted 3:1 against unseen tool because cross-machine transfer is the primary RQ.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  sensor_models: [random_forest, xgboost, svr, mlp, cnn]
+  time_references:
+    leave_one_tool_out: [time_per_machine, time+machine]
+    leave_one_machine_out: [time_only, time]
+  criteria:
+    - { name: lomo_layer_mae, protocol: leave_one_machine_out, column: layer_mae_mean }
+    - { name: lomo_worst_machine, protocol: leave_one_machine_out, column: layer_mae_worst }
+    - { name: lomo_eol_mae, protocol: leave_one_machine_out, column: eol_mae_mean }
+    - { name: loto_layer_mae, protocol: leave_one_tool_out, column: layer_mae_mean }
+
+e4:
+  # Diagnostic only: compares machines and tools at matched wear; trains no model. Uses e7.families.
+  # Questions fixed before running:
+  #  Q1 how tool life and wear trajectories differ by machine (and batch, confounded with M2);
+  #  Q2 where along tool life each machine's errors arise, for the saved E1–E3 predictions;
+  #  Q3 which feature families differ between machines, and between tools of one machine, at matched wear;
+  #  Q4 whether the M2 spindle torque shows the aliasing reported in the dataset article;
+  #  Q5 whether dynamometer zero offsets could explain machine or tool shifts (T7 under LOTO).
+  workers: 6
+  wear_bin_edges: [0, 25, 50, 75, 100, 125, 175]
+  vb_thresholds: [50, 100, 125]
+  # Converted to µm of wear with the reference's slope. Only features that track wear with the same
+  # sign on every tool (see wear_sensitivity); contour deviation does not, so it has no µm scale.
+  key_features: [force_z__mean, force_xy__mean]
+  torque:
+    tooth_hz: 531.0      # tooth-pass frequency measured on every run (features.force_tooth_hz)
+    n_edges: 4
+    n_rev_harmonics: 8   # spindle-revolution harmonics 1..8 (8 = second tooth-pass harmonic)
+    band_hz: 3.0         # +/- band around the frequency where each harmonic appears
+  models:
+    - { model: time_only, input_set: time }
+    - { model: time_per_machine, input_set: time+machine }
+    - { model: random_forest, input_set: force }
+    - { model: random_forest, input_set: both }
+    - { model: random_forest, input_set: controller }
+    - { model: cnn, input_set: force }
+
+e7:
+  # Explains the E1 Random Forest (same settings and seed as e1); never retrains anything into E1.
+  # Questions fixed before running:
+  #  Q1 which feature families carry the attributions, force vs force + controller, LOTO vs LOMO;
+  #  Q2 how stable the rankings are across folds (Spearman, top-k overlap);
+  #  Q3 whether SHAP and permutation importance agree;
+  #  Q4 which families account for each held-out machine's bias at matched wear (M3 over-estimates).
+  seed: 42
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, both]
+  repro_tol: 1.0e-9        # max abs difference between the refit and the saved E1 test predictions
+  additivity_tol: 1.0e-6   # base + sum(SHAP) must equal the prediction
+  n_repeats: 10            # permutation repeats
+  top_k: 5
+  n_jobs: 6
+  wear_bin_edges: [0, 25, 50, 75, 100, 125, 175]   # layer-mean VB bins for the matched-wear comparison
+  # Every feature belongs to one family; families group near-duplicate statistics of one signal.
+  families:
+    force_xy_level: [force_xy__mean, force_xy__std, force_xy__rms, force_xy__p05, force_xy__p50, force_xy__p95, force_xy__log_power]
+    force_xy_spectrum: [force_xy__tooth1_rel, force_xy__tooth2_rel, force_xy__tooth3_rel, force_xy__rev1_rel, force_xy__hf_rel]
+    force_z_level: [force_z__mean, force_z__std, force_z__rms, force_z__p05, force_z__p50, force_z__p95]
+    force_shape: [force_xy__skew, force_xy__kurt, force_z__skew, force_z__kurt]
+    spindle_torque: [ctrl_torque_spindle__mean, ctrl_torque_spindle__std, ctrl_torque_spindle__rms, ctrl_torque_spindle__p05, ctrl_torque_spindle__p50, ctrl_torque_spindle__p95, ctrl_torque_spindle__skew, ctrl_torque_spindle__kurt, ctrl_torque_spindle__rev1_rel, ctrl_torque_spindle__log_power]
+    contour_deviation: [ctrl_deviation_xy__mean, ctrl_deviation_xy__std, ctrl_deviation_xy__rms, ctrl_deviation_xy__p05, ctrl_deviation_xy__p50, ctrl_deviation_xy__p95, ctrl_deviation_xy__skew, ctrl_deviation_xy__kurt]
+
+e9:
+  # Label-robustness re-scoring of the saved E1-E3 predictions (no retraining). The scenarios are
+  # sensitivity what-ifs, not a model of the microscope measurement process. "About 5 um" is not
+  # defined as a standard deviation in the dataset article, so several sigmas are scanned.
+  seed: 42
+  n_draws: 200
+  scenarios:
+    - {name: anchor_noise, sigmas: [1.0, 2.5, 5.0]}  # independent error at every layer boundary
+    - {name: tool_offset, sigmas: [2.5, 5.0]}  # one constant error per tool
+  threshold_um: 100  # time-to-threshold metric; same 100 um as the end-of-life definition
+  crossing_spread: {scenario: anchor_noise, sigma: 2.5}
+  # Comparisons fixed before running E9 (the conclusions stated in the E1, E2/E3 and E8 reports).
+  comparisons:
+    - {protocol: leave_one_tool_out, a: time_per_machine/time+machine, b: random_forest/force, folds: [mean], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: time_only/time, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: random_forest/controller, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: mlp/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_tool_out, a: random_forest/force, b: cnn/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: time_only/time, folds: [mean, M1, M2, M3], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: cnn/force, folds: [mean, M1, M2, M3], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: mlp/force, folds: [mean], metrics: [layer_mae]}
+    - {protocol: leave_one_machine_out, a: cnn/force, b: time_only/time, folds: [mean], metrics: [layer_mae, eol_layer_mae]}
+    - {protocol: leave_one_machine_out, a: random_forest/force, b: random_forest/controller, folds: [mean], metrics: [layer_mae]}

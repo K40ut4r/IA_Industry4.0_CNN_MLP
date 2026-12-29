@@ -1,0 +1,11 @@
+scenario,sigma,protocol,n_models,best_original,p_best_unchanged,kendall_tau_mean,kendall_tau_min
+anchor_noise,1.0,leave_one_machine_out,17,random_forest/force,1.0,1.0,0.985
+anchor_noise,1.0,leave_one_tool_out,18,time_per_machine/time+machine,1.0,0.993,0.961
+anchor_noise,2.5,leave_one_machine_out,17,random_forest/force,1.0,0.996,0.956
+anchor_noise,2.5,leave_one_tool_out,18,time_per_machine/time+machine,1.0,0.98,0.948
+anchor_noise,5.0,leave_one_machine_out,17,random_forest/force,1.0,0.987,0.941
+anchor_noise,5.0,leave_one_tool_out,18,time_per_machine/time+machine,1.0,0.962,0.895
+tool_offset,2.5,leave_one_machine_out,17,random_forest/force,0.995,0.965,0.868
+tool_offset,2.5,leave_one_tool_out,18,time_per_machine/time+machine,1.0,0.938,0.817
+tool_offset,5.0,leave_one_machine_out,17,random_forest/force,0.805,0.931,0.809
+tool_offset,5.0,leave_one_tool_out,18,time_per_machine/time+machine,0.995,0.872,0.673
