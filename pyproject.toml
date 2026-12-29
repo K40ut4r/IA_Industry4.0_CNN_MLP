@@ -25,6 +25,8 @@ ml = ["scikit-learn>=1.5", "xgboost>=2.0"]
 tracking = ["mlflow>=2.15"]
 # Install the CUDA or CPU build from the PyTorch index first (see README); this only pins the API.
 dl = ["torch>=2.4"]
+# SHAP explanations (E7).
+explain = ["shap>=0.46"]
 pipeline = ["dvc>=3.50"]
 
 [tool.setuptools.packages.find]

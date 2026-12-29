@@ -177,7 +177,7 @@ stages:
       - reports/e2/fold_metrics.csv
       - reports/e3/fold_metrics.csv
       - src/machinaiq/pipelines/e9_label_robustness.py
-      - src/machinaiq/analysis
+      - src/machinaiq/analysis/label_robustness.py
     params:
       - e9
     outs:
@@ -193,4 +193,50 @@ stages:
       - reports/e9/threshold_crossing.csv:
           cache: false
       - reports/e9/threshold_summary.csv:
+          cache: false
+
+  e7_explain:
+    cmd: python -m machinaiq.pipelines.e7_explain
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - reports/e1/fold_metrics.csv
+      - src/machinaiq/pipelines/e7_explain.py
+      - src/machinaiq/analysis/explain.py
+      - src/machinaiq/models/classical.py
+      - src/machinaiq/evaluation/splits.py
+      - src/machinaiq/features/signal.py
+    params:
+      - e1.seed
+      - e1.models.random_forest
+      - e7
+    outs:
+      - data/processed/e7_shap.parquet
+      - reports/e7/reproduction.csv:
+          cache: false
+      - reports/e7/importance.csv:
+          cache: false
+      - reports/e7/family_importance.csv:
+          cache: false
+      - reports/e7/stability.csv:
+          cache: false
+      - reports/e7/consistency.csv:
+          cache: false
+      - reports/e7/machine_bias.csv:
+          cache: false
+      - reports/e7/machine_bias_by_bin.csv:
+          cache: false
+      - reports/e7/feature_shift.csv:
+          cache: false
+
+  e7_plots:
+    cmd: python scripts/plot_e7.py
+    deps:
+      - reports/e7/family_importance.csv
+      - reports/e7/machine_bias.csv
+      - scripts/plot_e7.py
+    outs:
+      - reports/e7/family_shares.png:
+          cache: false
+      - reports/e7/machine_bias.png:
           cache: false

@@ -35,5 +35,5 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -e ".[dev,ml,dl]"
+      - run: pip install -e ".[dev,ml,dl,explain]"
       - run: pytest -q

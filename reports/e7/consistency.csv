@@ -1,0 +1,65 @@
+level,comparison,input_set,protocol,fold,metric,spearman,n_items
+feature,LOTO vs LOMO,force,,mean,shap_share,0.945793,22
+feature,LOTO vs LOMO,force,,mean,perm_increase,0.743648,22
+feature,LOTO vs LOMO,both,,mean,shap_share,0.910507,40
+feature,LOTO vs LOMO,both,,mean,perm_increase,0.543527,40
+feature,force vs both (shared items),,leave_one_tool_out,mean,shap_share,0.952569,22
+feature,force vs both (shared items),,leave_one_tool_out,mean,perm_increase,0.945793,22
+feature,force vs both (shared items),,leave_one_machine_out,mean,shap_share,0.96725,22
+feature,force vs both (shared items),,leave_one_machine_out,mean,perm_increase,0.743648,22
+feature,SHAP vs permutation,both,leave_one_machine_out,M1,,0.500375,40
+feature,SHAP vs permutation,both,leave_one_machine_out,M2,,-0.237523,40
+feature,SHAP vs permutation,both,leave_one_machine_out,M3,,0.510507,40
+feature,SHAP vs permutation,force,leave_one_machine_out,M1,,0.488425,22
+feature,SHAP vs permutation,force,leave_one_machine_out,M2,,0.111237,22
+feature,SHAP vs permutation,force,leave_one_machine_out,M3,,0.481649,22
+feature,SHAP vs permutation,both,leave_one_tool_out,T1,,-0.35197,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T2,,-0.478424,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T3,,0.494934,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T4,,0.700563,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T5,,0.74803,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T6,,0.541839,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T7,,0.126266,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T8,,0.437523,40
+feature,SHAP vs permutation,both,leave_one_tool_out,T9,,0.551032,40
+feature,SHAP vs permutation,force,leave_one_tool_out,T1,,0.140599,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T2,,0.120271,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T3,,0.787691,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T4,,0.734613,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T5,,0.783173,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T6,,0.813665,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T7,,0.260305,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T8,,0.175607,22
+feature,SHAP vs permutation,force,leave_one_tool_out,T9,,0.595709,22
+family,LOTO vs LOMO,force,,mean,shap_share,1.0,4
+family,LOTO vs LOMO,force,,mean,perm_increase,0.8,4
+family,LOTO vs LOMO,both,,mean,shap_share,0.942857,6
+family,LOTO vs LOMO,both,,mean,perm_increase,0.714286,6
+family,force vs both (shared items),,leave_one_tool_out,mean,shap_share,1.0,4
+family,force vs both (shared items),,leave_one_tool_out,mean,perm_increase,0.8,4
+family,force vs both (shared items),,leave_one_machine_out,mean,shap_share,0.8,4
+family,force vs both (shared items),,leave_one_machine_out,mean,perm_increase,0.8,4
+family,SHAP vs permutation,both,leave_one_machine_out,M1,,0.314286,6
+family,SHAP vs permutation,both,leave_one_machine_out,M2,,0.371429,6
+family,SHAP vs permutation,both,leave_one_machine_out,M3,,0.885714,6
+family,SHAP vs permutation,force,leave_one_machine_out,M1,,1.0,4
+family,SHAP vs permutation,force,leave_one_machine_out,M2,,1.0,4
+family,SHAP vs permutation,force,leave_one_machine_out,M3,,0.8,4
+family,SHAP vs permutation,both,leave_one_tool_out,T1,,0.771429,6
+family,SHAP vs permutation,both,leave_one_tool_out,T2,,0.485714,6
+family,SHAP vs permutation,both,leave_one_tool_out,T3,,0.714286,6
+family,SHAP vs permutation,both,leave_one_tool_out,T4,,0.942857,6
+family,SHAP vs permutation,both,leave_one_tool_out,T5,,0.942857,6
+family,SHAP vs permutation,both,leave_one_tool_out,T6,,0.942857,6
+family,SHAP vs permutation,both,leave_one_tool_out,T7,,0.657143,6
+family,SHAP vs permutation,both,leave_one_tool_out,T8,,0.771429,6
+family,SHAP vs permutation,both,leave_one_tool_out,T9,,0.6,6
+family,SHAP vs permutation,force,leave_one_tool_out,T1,,0.8,4
+family,SHAP vs permutation,force,leave_one_tool_out,T2,,1.0,4
+family,SHAP vs permutation,force,leave_one_tool_out,T3,,0.8,4
+family,SHAP vs permutation,force,leave_one_tool_out,T4,,1.0,4
+family,SHAP vs permutation,force,leave_one_tool_out,T5,,1.0,4
+family,SHAP vs permutation,force,leave_one_tool_out,T6,,1.0,4
+family,SHAP vs permutation,force,leave_one_tool_out,T7,,0.8,4
+family,SHAP vs permutation,force,leave_one_tool_out,T8,,0.8,4
+family,SHAP vs permutation,force,leave_one_tool_out,T9,,0.8,4

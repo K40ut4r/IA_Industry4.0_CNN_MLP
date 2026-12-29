@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -33,7 +33,7 @@ The dataset is not stored in Git. The first-pass audit is in [docs/E0_data_audit
 conda env create -f environment.yml
 conda activate machinaiq
 pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU build (CPU: .../whl/cpu)
-pip install -e ".[dev,ml,dl,tracking,pipeline]"
+pip install -e ".[dev,ml,dl,tracking,pipeline,explain]"
 ```
 
 **Getting the data.** Download *Download All* (9.08 GB) from the [Mendeley page](https://data.mendeley.com/datasets/zpxs87bjt8/3) and extract it so that `filelist.csv` and the `.h5` files sit in one folder. Then point `data/raw` at that folder:
@@ -98,6 +98,14 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **One fully measured tool beats everything:** its time curve gives 4.3 µm on the other tools. Recalibration barely helps the sensor models (Random Forest on force about 10 µm, M3 stays at 16–17 µm).
 - Under one constant process per machine, the reliable route on a new machine is a **measured tool-life curve**. Sensor predictions remain a secondary signal, most useful at end of life.
 
+**E7, what the Random Forest relies on** ([full report](docs/E7_explainability.md); SHAP and permutation importance on the E1 models, refitted and checked to reproduce E1 exactly; describes the model, not causes):
+
+- **On a known machine, it reads mainly the Z force level** (about 60% of attributions in every fold; shuffling that family raises the error by 11–12 µm). Explanations are stable across held-out tools; controller inputs add little.
+- **On an unseen machine, the explanation changes with the machine**, because each machine shifts some inputs at the same wear and the model reads the shift as wear.
+- **M3's over-estimation (+20 µm) is carried almost entirely by the XY force level**, which is 2.5–4 standard deviations higher on M3 at the same wear, mostly on new tools. Why M3's forces are higher cannot be identified from the data.
+- **Controller inputs hurt on M1 through the contour deviation**, which sits 6–13 standard deviations away from M2 and M3 and turns a −7.5 µm bias into +15.6 µm. That is the mechanism behind E1's finding that controller features do not transfer.
+- SHAP and permutation importance agree on feature families but not on single features, which are near-duplicates. Only families are interpreted.
+
 **E9, robustness to how the labels were made** ([full report](docs/E9_label_robustness.md)):
 
 - **Directly measured wear values cannot be identified** in the Hannover data: nothing in the files or the dataset article marks them. So there is no measured-only evaluation. Instead, the saved E1–E3 predictions are re-scored (no retraining) under simulated label errors, which are sensitivity scenarios, not a model of the microscope.
@@ -115,7 +123,7 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | E3 | 1D CNN on raw signal windows |
 | — | Every model is evaluated with both protocols (cross-tool, cross-machine) and three input sets (force, controller-only, both) |
 | E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
-| E7 | Explainability (SHAP) |
+| E7 | Explainability: SHAP and permutation importance of the Random Forest, stability across folds, and the source of each machine's bias |
 | E8 | Early-run recalibration on a new machine |
 | E9 | Robustness of the conclusions to label construction (measured values are not identifiable) |
 | E10 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |

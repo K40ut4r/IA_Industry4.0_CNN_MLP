@@ -1,0 +1,7 @@
+protocol,fold,input_set,d_wear,d_pred,test_bias,train_bias,d_force_shape,d_force_xy_level,d_force_xy_spectrum,d_force_z_level,n_test_layers_matched,n_test_layers,d_contour_deviation,d_spindle_torque
+leave_one_machine_out,M1,force,0.168817,-7.323748,-7.485281,0.007284,-0.020927,-6.268563,-0.161177,-0.873081,64,64,,
+leave_one_machine_out,M1,both,0.168817,15.762511,15.601333,0.00764,0.133245,-7.928136,-0.485438,-1.093013,64,64,24.831406,0.304447
+leave_one_machine_out,M2,force,-0.372967,2.014414,2.36688,-0.020501,1.335152,3.482085,-0.528268,-2.274555,96,96,,
+leave_one_machine_out,M2,both,-0.372967,5.251291,5.60613,-0.018128,1.557037,3.003118,-0.549515,-1.785079,96,96,-0.165716,3.191446
+leave_one_machine_out,M3,force,0.320283,20.351213,20.008729,-0.0222,0.270922,20.160945,0.688609,-0.769263,62,62,,
+leave_one_machine_out,M3,both,0.320283,8.039856,7.700155,-0.019418,0.082145,15.431028,0.218779,-0.343667,62,62,-5.853707,-1.494722
