@@ -30,3 +30,103 @@ stages:
       hash: md5
       md5: 306d37391486a20d4fd34c29c83d607c
       size: 1756
+  features:
+    cmd: python -m machinaiq.features.build
+    deps:
+    - path: data/interim/run_index.parquet
+      hash: md5
+      md5: 8d2f295b8c5a14c83031343bea18e1f9
+      size: 3021160
+    - path: src/machinaiq/data/io.py
+      hash: md5
+      md5: 20fc69f94891eb7b77a14db6125d442c
+      size: 2058
+    - path: src/machinaiq/features
+      hash: md5
+      md5: 3a416c4354a79a0c3d28e0534c76d086.dir
+      size: 7807
+      nfiles: 4
+    params:
+      params.yaml:
+        features:
+          workers: 6
+    outs:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+  e1_classical:
+    cmd: python -m machinaiq.pipelines.e1_classical
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: src/machinaiq/evaluation
+      hash: md5
+      md5: 729a398b3f195cefb7018ca4c8ffb144.dir
+      size: 3477
+      nfiles: 3
+    - path: src/machinaiq/models/classical.py
+      hash: md5
+      md5: 469a9550b322bccea11d5e2365991415
+      size: 2834
+    - path: src/machinaiq/pipelines/e1_classical.py
+      hash: md5
+      md5: e5f03e6c84af66e88c5cdcc5046f07c3
+      size: 7035
+    params:
+      params.yaml:
+        e1:
+          seed: 42
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          models:
+            random_forest:
+              n_estimators: 300
+              min_samples_leaf: 5
+              max_features: 0.5
+            xgboost:
+              n_estimators: 400
+              max_depth: 4
+              learning_rate: 0.05
+              subsample: 0.8
+              colsample_bytree: 0.8
+            svr:
+              C: 30.0
+              epsilon: 2.0
+              gamma: scale
+    outs:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 0428e50afe36d4a7d65a336d09c1a938
+      size: 1448250
+    - path: reports/e1/fold_metrics.csv
+      hash: md5
+      md5: d20864489f7a3df055c94c9048578732
+      size: 15884
+    - path: reports/e1/summary.csv
+      hash: md5
+      md5: ae446d86b62bc443491d2c894f1a9edf
+      size: 2144
+  e1_plots:
+    cmd: python scripts/plot_e1.py
+    deps:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 0428e50afe36d4a7d65a336d09c1a938
+      size: 1448250
+    - path: scripts/plot_e1.py
+      hash: md5
+      md5: 4796dbbe658cd6b311a088736089dfe9
+      size: 2018
+    outs:
+    - path: reports/e1/lomo_trajectories.png
+      hash: md5
+      md5: 7e28ad4b1dd2bffec98d7c004699ae26
+      size: 160053

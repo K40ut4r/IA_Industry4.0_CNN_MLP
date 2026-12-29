@@ -9,6 +9,7 @@ data/processed/
 # Experiment outputs
 mlruns/
 mlartifacts/
+mlflow.db
 artifacts/
 reports/generated/
 *.pt

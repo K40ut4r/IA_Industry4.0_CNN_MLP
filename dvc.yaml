@@ -16,3 +16,39 @@ stages:
     metrics:
       - reports/audit_summary.json:
           cache: false
+
+  features:
+    cmd: python -m machinaiq.features.build
+    deps:
+      - data/interim/run_index.parquet
+      - src/machinaiq/features
+      - src/machinaiq/data/io.py
+    params:
+      - features
+    outs:
+      - data/processed/features.parquet
+
+  e1_classical:
+    cmd: python -m machinaiq.pipelines.e1_classical
+    deps:
+      - data/processed/features.parquet
+      - src/machinaiq/pipelines/e1_classical.py
+      - src/machinaiq/models/classical.py
+      - src/machinaiq/evaluation
+    params:
+      - e1
+    outs:
+      - data/processed/e1_predictions.parquet
+      - reports/e1/fold_metrics.csv:
+          cache: false
+      - reports/e1/summary.csv:
+          cache: false
+
+  e1_plots:
+    cmd: python scripts/plot_e1.py
+    deps:
+      - data/processed/e1_predictions.parquet
+      - scripts/plot_e1.py
+    outs:
+      - reports/e1/lomo_trajectories.png:
+          cache: false

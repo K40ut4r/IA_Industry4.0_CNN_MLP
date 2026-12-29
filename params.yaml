@@ -7,3 +7,16 @@ audit:
   # A new workpiece layer starts when the mean tool X position jumps back by more than this (mm).
   layer_reset_mm: 50.0
   workers: 6
+
+features:
+  workers: 6
+
+e1:
+  # Fixed, documented hyperparameters: E1 does no tuning, so no fold's test data can influence them.
+  seed: 42
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  models:
+    random_forest: { n_estimators: 300, min_samples_leaf: 5, max_features: 0.5 }
+    xgboost: { n_estimators: 400, max_depth: 4, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8 }
+    svr: { C: 30.0, epsilon: 2.0, gamma: scale }

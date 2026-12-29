@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress (phase E0, dataset audit).** No experimental results are reported yet. Every number that appears here will come from a reproducible, grouped-validation pipeline.
+> **Status: rebuild in progress.** E0 (dataset audit) and E1 (baselines and classical models) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -32,7 +32,7 @@ The dataset is not stored in Git. The first-pass audit is in [docs/E0_data_audit
 ```bash
 conda env create -f environment.yml
 conda activate machinaiq
-pip install -e ".[dev,pipeline]"
+pip install -e ".[dev,ml,tracking,pipeline]"
 ```
 
 **Getting the data.** Download *Download All* (9.08 GB) from the [Mendeley page](https://data.mendeley.com/datasets/zpxs87bjt8/3) and extract it so that `filelist.csv` and the `.h5` files sit in one folder. Then point `data/raw` at that folder:
@@ -66,6 +66,15 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **Per-fold reporting.** Three machines give three folds, so every fold is reported with its sample counts. Nothing is claimed about machines in general.
 - **Uncertainty is measured, not promised.** Coverage of conformal intervals is checked on the held-out machine.
 - **Unflattering results are reported.** An anomaly is not a failure, and a feature attribution is not a cause.
+
+## Results so far
+
+**E1, classical models** ([full report](docs/E1_classical_results.md)), layer-level MAE in µm:
+
+- **Known machine (leave-one-tool-out):** elapsed time, fitted per machine, reaches 3.7 µm and beats every sensor model (the best, Random Forest on force features, reaches 6.3 µm). The labels between measurements are themselves interpolated over time, which favours time-based predictors.
+- **Unseen machine (leave-one-machine-out):** no method transfers reliably. Time-only fails on M2 (23.7 µm, whose tools lasted about 50% longer); force models fix M2 (6.2 µm) but overestimate on M3 (22.3 µm).
+- **End of life (VB ≥ 100 µm) on an unseen machine:** force features beat time-only on all three held-out machines (12–20 vs. 20–27 µm). They are the more useful evidence where inspection decisions are made, but the errors are still large.
+- **Controller-only models do not transfer across machines without calibration** (errors of ±50 µm).
 
 ## Planned experiments
 
