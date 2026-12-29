@@ -240,3 +240,76 @@ stages:
           cache: false
       - reports/e7/machine_bias.png:
           cache: false
+
+  e4_raw_probe:
+    cmd: python -m machinaiq.pipelines.e4_raw_probe
+    deps:
+      - data/interim/run_index.parquet
+      - src/machinaiq/pipelines/e4_raw_probe.py
+      - src/machinaiq/data/io.py
+      - src/machinaiq/features/signal.py
+    params:
+      - e4.workers
+    outs:
+      - data/processed/e4_raw_probe.parquet
+
+  e4_diagnostics:
+    cmd: python -m machinaiq.pipelines.e4_diagnostics
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e4_raw_probe.parquet
+      - data/processed/e1_predictions.parquet
+      - data/processed/e2_predictions.parquet
+      - data/processed/e3_predictions.parquet
+      - src/machinaiq/pipelines/e4_diagnostics.py
+      - src/machinaiq/analysis/diagnostics.py
+      - src/machinaiq/pipelines/e4_raw_probe.py
+      - src/machinaiq/features/signal.py
+    params:
+      - e4
+      - e7.families
+    outs:
+      - reports/e4/tool_life.csv:
+          cache: false
+      - reports/e4/error_by_wear.csv:
+          cache: false
+      - reports/e4/machine_shift.csv:
+          cache: false
+      - reports/e4/tool_shift.csv:
+          cache: false
+      - reports/e4/shift_by_family.csv:
+          cache: false
+      - reports/e4/variance_shares.csv:
+          cache: false
+      - reports/e4/wear_sensitivity.csv:
+          cache: false
+      - reports/e4/torque_spectrum.csv:
+          cache: false
+      - reports/e4/torque_bands.csv:
+          cache: false
+      - reports/e4/wear_equivalent.csv:
+          cache: false
+      - reports/e4/equivalent_vs_bias.csv:
+          cache: false
+      - reports/e4/sensor_offsets.csv:
+          cache: false
+
+
+  e4_plots:
+    cmd: python scripts/plot_e4.py
+    deps:
+      - data/processed/features.parquet
+      - reports/e4/error_by_wear.csv
+      - reports/e4/equivalent_vs_bias.csv
+      - reports/e4/torque_spectrum.csv
+      - reports/e4/torque_bands.csv
+      - scripts/plot_e4.py
+    outs:
+      - reports/e4/wear_trajectories.png:
+          cache: false
+      - reports/e4/bias_by_wear.png:
+          cache: false
+      - reports/e4/equivalent_vs_bias.png:
+          cache: false
+      - reports/e4/torque_spectrum.png:
+          cache: false

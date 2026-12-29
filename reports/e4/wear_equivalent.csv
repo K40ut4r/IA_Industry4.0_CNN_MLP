@@ -1,0 +1,287 @@
+unit_type,unit,ref,feature,bin,n_layers,difference,ref_slope_per_um,um_equivalent
+machine,1,other_machines,force_z__mean,"[0, 25)",3,-3.287184,-0.725087,4.533502
+machine,1,other_machines,force_z__mean,"[25, 50)",4,-0.807939,-0.725087,1.114265
+machine,1,other_machines,force_z__mean,"[50, 75)",23,-2.574678,-0.725087,3.550854
+machine,1,other_machines,force_z__mean,"[75, 100)",18,-2.844841,-0.725087,3.923448
+machine,1,other_machines,force_z__mean,"[100, 125)",10,1.517139,-0.725087,-2.092354
+machine,1,other_machines,force_z__mean,"[125, 175)",6,3.52602,-0.725087,-4.862892
+machine,2,other_machines,force_z__mean,"[0, 25)",3,4.429645,-0.640987,-6.91066
+machine,2,other_machines,force_z__mean,"[25, 50)",5,2.525705,-0.640987,-3.940335
+machine,2,other_machines,force_z__mean,"[50, 75)",33,6.64342,-0.640987,-10.364356
+machine,2,other_machines,force_z__mean,"[75, 100)",36,2.500696,-0.640987,-3.90132
+machine,2,other_machines,force_z__mean,"[100, 125)",9,-6.076353,-0.640987,9.479678
+machine,2,other_machines,force_z__mean,"[125, 175)",10,-8.661951,-0.640987,13.513452
+machine,3,other_machines,force_z__mean,"[0, 25)",2,-1.428077,-0.743914,1.91968
+machine,3,other_machines,force_z__mean,"[25, 50)",6,-1.680295,-0.743914,2.258723
+machine,3,other_machines,force_z__mean,"[50, 75)",22,-5.364052,-0.743914,7.21058
+machine,3,other_machines,force_z__mean,"[75, 100)",13,-0.401179,-0.743914,0.539281
+machine,3,other_machines,force_z__mean,"[100, 125)",11,4.043076,-0.743914,-5.434871
+machine,3,other_machines,force_z__mean,"[125, 175)",8,6.49893,-0.743914,-8.736131
+machine,1,other_machines,force_z__mean,all,64,-1.362352,-0.725087,1.878881
+machine,2,other_machines,force_z__mean,all,96,2.019466,-0.640987,-3.150555
+machine,3,other_machines,force_z__mean,all,62,-0.640276,-0.743914,0.860685
+tool,1,sibling_tools,force_z__mean,"[0, 25)",1,1.182752,-0.676917,-1.747263
+tool,1,sibling_tools,force_z__mean,"[25, 50)",1,3.330401,-0.676917,-4.919955
+tool,1,sibling_tools,force_z__mean,"[50, 75)",7,2.375609,-0.676917,-3.509454
+tool,1,sibling_tools,force_z__mean,"[75, 100)",6,0.248846,-0.676917,-0.367617
+tool,1,sibling_tools,force_z__mean,"[100, 125)",3,7.276231,-0.676917,-10.749075
+tool,1,sibling_tools,force_z__mean,"[125, 175)",3,2.744929,-0.676917,-4.055046
+tool,2,sibling_tools,force_z__mean,"[0, 25)",1,3.919481,-0.625293,-6.268231
+tool,2,sibling_tools,force_z__mean,"[25, 50)",1,2.980036,-0.625293,-4.765822
+tool,2,sibling_tools,force_z__mean,"[50, 75)",8,2.818035,-0.625293,-4.506742
+tool,2,sibling_tools,force_z__mean,"[75, 100)",7,-2.339569,-0.625293,3.741555
+tool,2,sibling_tools,force_z__mean,"[100, 125)",3,-7.914456,-0.625293,12.657195
+tool,2,sibling_tools,force_z__mean,"[125, 175)",1,-2.180439,-0.625293,3.487067
+tool,3,sibling_tools,force_z__mean,"[0, 25)",1,-5.102233,-0.687383,7.422688
+tool,3,sibling_tools,force_z__mean,"[25, 50)",2,-4.732828,-0.687383,6.88528
+tool,3,sibling_tools,force_z__mean,"[50, 75)",8,-5.03527,-0.687383,7.32527
+tool,3,sibling_tools,force_z__mean,"[75, 100)",5,2.495844,-0.687383,-3.630934
+tool,3,sibling_tools,force_z__mean,"[100, 125)",4,0.558446,-0.687383,-0.812424
+tool,3,sibling_tools,force_z__mean,"[125, 175)",2,-1.725271,-0.687383,2.509911
+tool,4,sibling_tools,force_z__mean,"[0, 25)",1,2.70593,-0.756949,-3.574784
+tool,4,sibling_tools,force_z__mean,"[25, 50)",1,4.290125,-0.756949,-5.667652
+tool,4,sibling_tools,force_z__mean,"[50, 75)",11,2.406448,-0.756949,-3.179141
+tool,4,sibling_tools,force_z__mean,"[75, 100)",12,1.916139,-0.756949,-2.531397
+tool,4,sibling_tools,force_z__mean,"[100, 125)",3,-9.858275,-0.756949,13.023694
+tool,4,sibling_tools,force_z__mean,"[125, 175)",4,-13.033949,-0.756949,17.219055
+tool,5,sibling_tools,force_z__mean,"[0, 25)",1,1.887204,-0.908898,-2.076365
+tool,5,sibling_tools,force_z__mean,"[25, 50)",3,-3.215398,-0.908898,3.537689
+tool,5,sibling_tools,force_z__mean,"[50, 75)",10,-2.391227,-0.908898,2.630908
+tool,5,sibling_tools,force_z__mean,"[75, 100)",12,-2.945824,-0.908898,3.241095
+tool,5,sibling_tools,force_z__mean,"[100, 125)",3,15.942489,-0.908898,-17.540461
+tool,5,sibling_tools,force_z__mean,"[125, 175)",3,29.353626,-0.908898,-32.295844
+tool,6,sibling_tools,force_z__mean,"[0, 25)",1,-4.593134,-0.760439,6.04011
+tool,6,sibling_tools,force_z__mean,"[25, 50)",1,0.532973,-0.760439,-0.700875
+tool,6,sibling_tools,force_z__mean,"[50, 75)",12,-0.128485,-0.760439,0.168962
+tool,6,sibling_tools,force_z__mean,"[75, 100)",12,1.029686,-0.760439,-1.354068
+tool,6,sibling_tools,force_z__mean,"[100, 125)",3,-6.084214,-0.760439,8.000926
+tool,6,sibling_tools,force_z__mean,"[125, 175)",3,-14.457684,-0.760439,19.012293
+tool,7,sibling_tools,force_z__mean,"[25, 50)",3,-4.742627,-0.602498,7.871604
+tool,7,sibling_tools,force_z__mean,"[50, 75)",7,-7.642614,-0.602498,12.684875
+tool,7,sibling_tools,force_z__mean,"[75, 100)",4,-14.024382,-0.602498,23.277054
+tool,7,sibling_tools,force_z__mean,"[100, 125)",4,-18.072934,-0.602498,29.996663
+tool,7,sibling_tools,force_z__mean,"[125, 175)",2,-6.783625,-0.602498,11.259164
+tool,8,sibling_tools,force_z__mean,"[25, 50)",1,5.404127,-0.636759,-8.486931
+tool,8,sibling_tools,force_z__mean,"[50, 75)",7,8.757547,-0.636759,-13.753322
+tool,8,sibling_tools,force_z__mean,"[75, 100)",5,12.90644,-0.636759,-20.268967
+tool,8,sibling_tools,force_z__mean,"[100, 125)",4,10.977186,-0.636759,-17.239163
+tool,8,sibling_tools,force_z__mean,"[125, 175)",3,7.668526,-0.636759,-12.043066
+tool,9,sibling_tools,force_z__mean,"[25, 50)",2,1.957876,-0.64384,-3.040933
+tool,9,sibling_tools,force_z__mean,"[50, 75)",8,-1.04525,-0.64384,1.623461
+tool,9,sibling_tools,force_z__mean,"[75, 100)",4,-0.316108,-0.64384,0.490972
+tool,9,sibling_tools,force_z__mean,"[100, 125)",3,8.278372,-0.64384,-12.857801
+tool,9,sibling_tools,force_z__mean,"[125, 175)",3,-2.241626,-0.64384,3.481649
+tool,1,sibling_tools,force_z__mean,all,21,2.509475,-0.676917,-3.707212
+tool,2,sibling_tools,force_z__mean,all,21,-0.612238,-0.625293,0.979121
+tool,3,sibling_tools,force_z__mean,all,22,-1.981254,-0.687383,2.882312
+tool,4,sibling_tools,force_z__mean,all,32,-0.789062,-0.756949,1.042424
+tool,5,sibling_tools,force_z__mean,all,32,2.1521,-0.908898,-2.367812
+tool,6,sibling_tools,force_z__mean,all,32,-1.714733,-0.760439,2.254926
+tool,7,sibling_tools,force_z__mean,all,20,-10.484134,-0.602498,17.401107
+tool,8,sibling_tools,force_z__mean,all,20,9.907674,-0.636759,-15.559544
+tool,9,sibling_tools,force_z__mean,all,20,0.619978,-0.64384,-0.962937
+tool,1,other_tools,force_z__mean,"[0, 25)",1,-1.446844,-0.713647,2.027395
+tool,1,other_tools,force_z__mean,"[25, 50)",1,2.041406,-0.713647,-2.860527
+tool,1,other_tools,force_z__mean,"[50, 75)",7,-0.178939,-0.713647,0.250739
+tool,1,other_tools,force_z__mean,"[75, 100)",6,-2.102985,-0.713647,2.946814
+tool,1,other_tools,force_z__mean,"[100, 125)",3,6.783098,-0.713647,-9.504837
+tool,1,other_tools,force_z__mean,"[125, 175)",3,4.590834,-0.713647,-6.43292
+tool,2,other_tools,force_z__mean,"[0, 25)",1,0.638283,-0.701795,-0.9095
+tool,2,other_tools,force_z__mean,"[25, 50)",1,1.759862,-0.701795,-2.507658
+tool,2,other_tools,force_z__mean,"[50, 75)",8,0.024927,-0.701795,-0.035519
+tool,2,other_tools,force_z__mean,"[75, 100)",7,-3.919826,-0.701795,5.585427
+tool,2,other_tools,force_z__mean,"[100, 125)",3,-5.031881,-0.701795,7.170014
+tool,2,other_tools,force_z__mean,"[125, 175)",1,0.86346,-0.701795,-1.230359
+tool,3,other_tools,force_z__mean,"[0, 25)",1,-6.235404,-0.716906,8.697657
+tool,3,other_tools,force_z__mean,"[25, 50)",2,-3.414118,-0.716906,4.762294
+tool,3,other_tools,force_z__mean,"[50, 75)",8,-5.682132,-0.716906,7.925908
+tool,3,other_tools,force_z__mean,"[75, 100)",5,-0.300421,-0.716906,0.419052
+tool,3,other_tools,force_z__mean,"[100, 125)",4,1.553647,-0.716906,-2.167155
+tool,3,other_tools,force_z__mean,"[125, 175)",2,1.630182,-0.716906,-2.273913
+tool,4,other_tools,force_z__mean,"[0, 25)",1,5.225693,-0.674422,-7.748398
+tool,4,other_tools,force_z__mean,"[25, 50)",1,5.481325,-0.674422,-8.127435
+tool,4,other_tools,force_z__mean,"[50, 75)",11,6.32969,-0.674422,-9.385349
+tool,4,other_tools,force_z__mean,"[75, 100)",12,2.96562,-0.674422,-4.397274
+tool,4,other_tools,force_z__mean,"[100, 125)",3,-12.028478,-0.674422,17.835228
+tool,4,other_tools,force_z__mean,"[125, 175)",4,-15.44781,-0.674422,22.905243
+tool,5,other_tools,force_z__mean,"[0, 25)",1,4.601902,-0.71906,-6.399885
+tool,5,other_tools,force_z__mean,"[25, 50)",3,0.497055,-0.71906,-0.691257
+tool,5,other_tools,force_z__mean,"[50, 75)",10,2.484679,-0.71906,-3.455453
+tool,5,other_tools,force_z__mean,"[75, 100)",12,-0.982883,-0.71906,1.3669
+tool,5,other_tools,force_z__mean,"[100, 125)",3,7.083199,-0.71906,-9.850635
+tool,5,other_tools,force_z__mean,"[125, 175)",3,17.708267,-0.71906,-24.626964
+tool,6,other_tools,force_z__mean,"[0, 25)",1,-0.335498,-0.677516,0.495189
+tool,6,other_tools,force_z__mean,"[25, 50)",1,2.260909,-0.677516,-3.337057
+tool,6,other_tools,force_z__mean,"[50, 75)",12,4.432975,-0.677516,-6.542986
+tool,6,other_tools,force_z__mean,"[75, 100)",12,2.245713,-0.677516,-3.314629
+tool,6,other_tools,force_z__mean,"[100, 125)",3,-9.232878,-0.677516,13.627549
+tool,6,other_tools,force_z__mean,"[125, 175)",3,-17.340781,-0.677516,25.594658
+tool,7,other_tools,force_z__mean,"[0, 25)",1,-1.198341,-0.708443,1.691512
+tool,7,other_tools,force_z__mean,"[25, 50)",3,-4.224363,-0.708443,5.962879
+tool,7,other_tools,force_z__mean,"[50, 75)",7,-9.955422,-0.708443,14.052528
+tool,7,other_tools,force_z__mean,"[75, 100)",4,-10.669511,-0.708443,15.060497
+tool,7,other_tools,force_z__mean,"[100, 125)",4,-10.31578,-0.708443,14.56119
+tool,7,other_tools,force_z__mean,"[125, 175)",2,-0.823744,-0.708443,1.162752
+tool,8,other_tools,force_z__mean,"[25, 50)",1,3.744924,-0.716541,-5.226389
+tool,8,other_tools,force_z__mean,"[50, 75)",7,2.328949,-0.716541,-3.250265
+tool,8,other_tools,force_z__mean,"[75, 100)",5,8.233529,-0.716541,-11.490656
+tool,8,other_tools,force_z__mean,"[100, 125)",4,11.014727,-0.716541,-15.372077
+tool,8,other_tools,force_z__mean,"[125, 175)",3,10.429085,-0.716541,-14.554758
+tool,9,other_tools,force_z__mean,"[0, 25)",1,-1.249791,-0.721321,1.732642
+tool,9,other_tools,force_z__mean,"[25, 50)",2,0.342777,-0.721321,-0.475207
+tool,9,other_tools,force_z__mean,"[50, 75)",8,-5.032418,-0.721321,6.976674
+tool,9,other_tools,force_z__mean,"[75, 100)",4,-0.576606,-0.721321,0.799376
+tool,9,other_tools,force_z__mean,"[100, 125)",3,9.534721,-0.721321,-13.218424
+tool,9,other_tools,force_z__mean,"[125, 175)",3,3.350404,-0.721321,-4.64482
+tool,1,other_tools,force_z__mean,all,21,0.992661,-0.713647,-1.390969
+tool,2,other_tools,force_z__mean,all,21,-1.860638,-0.701795,2.651255
+tool,3,other_tools,force_z__mean,all,22,-2.29763,-0.716906,3.204924
+tool,4,other_tools,force_z__mean,all,32,0.563887,-0.674422,-0.836103
+tool,5,other_tools,force_z__mean,all,32,2.922489,-0.71906,-4.064318
+tool,6,other_tools,force_z__mean,all,32,0.073397,-0.677516,-0.108332
+tool,7,other_tools,force_z__mean,all,21,-8.054669,-0.708443,11.369528
+tool,8,other_tools,force_z__mean,all,20,6.828069,-0.716541,-9.529205
+tool,9,other_tools,force_z__mean,all,21,-0.213078,-0.721321,0.295399
+machine,1,other_machines,force_xy__mean,"[0, 25)",3,-77.056712,3.241061,-23.775148
+machine,1,other_machines,force_xy__mean,"[25, 50)",4,-84.007805,3.241061,-25.919845
+machine,1,other_machines,force_xy__mean,"[50, 75)",23,-61.923821,3.241061,-19.106032
+machine,1,other_machines,force_xy__mean,"[75, 100)",18,-70.43826,3.241061,-21.733085
+machine,1,other_machines,force_xy__mean,"[100, 125)",10,-56.071291,3.241061,-17.300287
+machine,1,other_machines,force_xy__mean,"[125, 175)",6,-89.263614,3.241061,-27.541477
+machine,2,other_machines,force_xy__mean,"[0, 25)",3,-8.253679,2.684363,-3.074725
+machine,2,other_machines,force_xy__mean,"[25, 50)",5,-51.003293,2.684363,-19.000147
+machine,2,other_machines,force_xy__mean,"[50, 75)",33,-25.17599,2.684363,-9.378757
+machine,2,other_machines,force_xy__mean,"[75, 100)",36,30.821509,2.684363,11.48187
+machine,2,other_machines,force_xy__mean,"[100, 125)",9,73.795334,2.684363,27.490817
+machine,2,other_machines,force_xy__mean,"[125, 175)",10,70.684434,2.684363,26.33192
+machine,3,other_machines,force_xy__mean,"[0, 25)",2,106.637988,3.66963,29.0596
+machine,3,other_machines,force_xy__mean,"[25, 50)",6,115.676075,3.66963,31.522542
+machine,3,other_machines,force_xy__mean,"[50, 75)",22,93.928554,3.66963,25.59619
+machine,3,other_machines,force_xy__mean,"[75, 100)",13,39.501056,3.66963,10.764315
+machine,3,other_machines,force_xy__mean,"[100, 125)",11,-13.076842,3.66963,-3.563531
+machine,3,other_machines,force_xy__mean,"[125, 175)",8,-1.994925,3.66963,-0.543631
+machine,1,other_machines,force_xy__mean,all,64,-68.056758,3.241061,-20.998294
+machine,2,other_machines,force_xy__mean,all,96,14.270745,2.684363,5.31625
+machine,3,other_machines,force_xy__mean,all,62,53.668866,3.66963,14.625142
+tool,1,sibling_tools,force_xy__mean,"[0, 25)",1,0.445711,3.217738,0.138517
+tool,1,sibling_tools,force_xy__mean,"[25, 50)",1,-2.918178,3.217738,-0.906904
+tool,1,sibling_tools,force_xy__mean,"[50, 75)",7,-11.457429,3.217738,-3.560709
+tool,1,sibling_tools,force_xy__mean,"[75, 100)",6,-18.044498,3.217738,-5.607821
+tool,1,sibling_tools,force_xy__mean,"[100, 125)",3,6.021252,3.217738,1.871269
+tool,1,sibling_tools,force_xy__mean,"[125, 175)",3,-30.331163,3.217738,-9.426238
+tool,2,sibling_tools,force_xy__mean,"[0, 25)",1,5.470699,3.03288,1.803797
+tool,2,sibling_tools,force_xy__mean,"[25, 50)",1,-1.366369,3.03288,-0.450519
+tool,2,sibling_tools,force_xy__mean,"[50, 75)",8,-2.282936,3.03288,-0.752729
+tool,2,sibling_tools,force_xy__mean,"[75, 100)",7,13.703732,3.03288,4.518389
+tool,2,sibling_tools,force_xy__mean,"[100, 125)",3,7.537569,3.03288,2.485284
+tool,2,sibling_tools,force_xy__mean,"[125, 175)",1,15.146879,3.03288,4.994223
+tool,3,sibling_tools,force_xy__mean,"[0, 25)",1,-5.91641,3.102176,-1.90718
+tool,3,sibling_tools,force_xy__mean,"[25, 50)",2,3.213411,3.102176,1.035857
+tool,3,sibling_tools,force_xy__mean,"[50, 75)",8,12.976536,3.102176,4.183043
+tool,3,sibling_tools,force_xy__mean,"[75, 100)",5,3.754099,3.102176,1.21015
+tool,3,sibling_tools,force_xy__mean,"[100, 125)",4,-11.863968,3.102176,-3.824402
+tool,3,sibling_tools,force_xy__mean,"[125, 175)",2,24.655759,3.102176,7.947891
+tool,4,sibling_tools,force_xy__mean,"[0, 25)",1,10.139065,3.977375,2.549185
+tool,4,sibling_tools,force_xy__mean,"[25, 50)",1,-1.506572,3.977375,-0.378785
+tool,4,sibling_tools,force_xy__mean,"[50, 75)",11,-9.807065,3.977375,-2.465713
+tool,4,sibling_tools,force_xy__mean,"[75, 100)",12,-7.449376,3.977375,-1.872938
+tool,4,sibling_tools,force_xy__mean,"[100, 125)",3,14.65046,3.977375,3.683449
+tool,4,sibling_tools,force_xy__mean,"[125, 175)",4,49.762315,3.977375,12.511345
+tool,5,sibling_tools,force_xy__mean,"[0, 25)",1,6.412341,4.328699,1.481355
+tool,5,sibling_tools,force_xy__mean,"[25, 50)",3,7.268363,4.328699,1.67911
+tool,5,sibling_tools,force_xy__mean,"[50, 75)",10,16.948306,4.328699,3.915335
+tool,5,sibling_tools,force_xy__mean,"[75, 100)",12,14.356032,4.328699,3.316477
+tool,5,sibling_tools,force_xy__mean,"[100, 125)",3,-19.969474,4.328699,-4.613274
+tool,5,sibling_tools,force_xy__mean,"[125, 175)",3,-71.662816,4.328699,-16.555277
+tool,6,sibling_tools,force_xy__mean,"[0, 25)",1,-16.551406,3.957318,-4.182481
+tool,6,sibling_tools,force_xy__mean,"[25, 50)",1,-9.395973,3.957318,-2.374329
+tool,6,sibling_tools,force_xy__mean,"[50, 75)",12,-6.050796,3.957318,-1.529014
+tool,6,sibling_tools,force_xy__mean,"[75, 100)",12,-6.906656,3.957318,-1.745287
+tool,6,sibling_tools,force_xy__mean,"[100, 125)",3,5.319015,3.957318,1.344096
+tool,6,sibling_tools,force_xy__mean,"[125, 175)",3,14.791599,3.957318,3.737784
+tool,7,sibling_tools,force_xy__mean,"[25, 50)",3,17.538629,2.397519,7.315325
+tool,7,sibling_tools,force_xy__mean,"[50, 75)",7,43.315696,2.397519,18.066884
+tool,7,sibling_tools,force_xy__mean,"[75, 100)",4,4.540745,2.397519,1.893935
+tool,7,sibling_tools,force_xy__mean,"[100, 125)",4,17.788035,2.397519,7.419351
+tool,7,sibling_tools,force_xy__mean,"[125, 175)",2,-17.439454,2.397519,-7.273959
+tool,8,sibling_tools,force_xy__mean,"[25, 50)",1,77.782777,2.370786,32.808862
+tool,8,sibling_tools,force_xy__mean,"[50, 75)",7,-15.476429,2.370786,-6.527975
+tool,8,sibling_tools,force_xy__mean,"[75, 100)",5,-23.90117,2.370786,-10.08154
+tool,8,sibling_tools,force_xy__mean,"[100, 125)",4,-15.744667,2.370786,-6.641118
+tool,8,sibling_tools,force_xy__mean,"[125, 175)",3,-47.222126,2.370786,-19.918345
+tool,9,sibling_tools,force_xy__mean,"[25, 50)",2,-68.345194,1.854623,-36.851266
+tool,9,sibling_tools,force_xy__mean,"[50, 75)",8,-26.099312,1.854623,-14.072573
+tool,9,sibling_tools,force_xy__mean,"[75, 100)",4,22.01611,1.854623,11.870938
+tool,9,sibling_tools,force_xy__mean,"[100, 125)",3,-2.383929,1.854623,-1.285399
+tool,9,sibling_tools,force_xy__mean,"[125, 175)",3,61.173689,1.854623,32.984439
+tool,1,sibling_tools,force_xy__mean,all,21,-12.565295,3.217738,-3.905009
+tool,2,sibling_tools,force_xy__mean,all,21,5.691741,3.03288,1.876678
+tool,3,sibling_tools,force_xy__mean,all,22,5.679493,3.102176,1.830809
+tool,4,sibling_tools,force_xy__mean,all,32,1.698841,3.977375,0.427126
+tool,5,sibling_tools,force_xy__mean,all,32,2.971125,4.328699,0.686378
+tool,6,sibling_tools,force_xy__mean,all,32,-3.78453,3.957318,-0.956337
+tool,7,sibling_tools,force_xy__mean,all,20,20.513099,2.397519,8.55597
+tool,8,sibling_tools,force_xy__mean,all,20,-17.735156,2.370786,-7.480709
+tool,9,sibling_tools,force_xy__mean,all,20,-4.052558,1.854623,-2.185112
+tool,1,other_tools,force_xy__mean,"[0, 25)",1,-54.700919,3.271399,-16.720955
+tool,1,other_tools,force_xy__mean,"[25, 50)",1,-68.351097,3.271399,-20.893535
+tool,1,other_tools,force_xy__mean,"[50, 75)",7,-56.725355,3.271399,-17.339783
+tool,1,other_tools,force_xy__mean,"[75, 100)",6,-69.794464,3.271399,-21.334743
+tool,1,other_tools,force_xy__mean,"[100, 125)",3,-36.851094,3.271399,-11.264627
+tool,1,other_tools,force_xy__mean,"[125, 175)",3,-93.843762,3.271399,-28.686123
+tool,2,other_tools,force_xy__mean,"[0, 25)",1,-50.872357,3.179238,-16.001432
+tool,2,other_tools,force_xy__mean,"[25, 50)",1,-67.104108,3.179238,-21.10698
+tool,2,other_tools,force_xy__mean,"[50, 75)",8,-50.313459,3.179238,-15.825636
+tool,2,other_tools,force_xy__mean,"[75, 100)",7,-48.17305,3.179238,-15.15239
+tool,2,other_tools,force_xy__mean,"[100, 125)",3,-35.671736,3.179238,-11.220217
+tool,2,other_tools,force_xy__mean,"[125, 175)",1,-56.687281,3.179238,-17.830463
+tool,3,other_tools,force_xy__mean,"[0, 25)",1,-59.548249,3.230584,-18.432659
+tool,3,other_tools,force_xy__mean,"[25, 50)",2,-69.229636,3.230584,-21.429451
+tool,3,other_tools,force_xy__mean,"[50, 75)",8,-39.224277,3.230584,-12.141545
+tool,3,other_tools,force_xy__mean,"[75, 100)",5,-52.739001,3.230584,-16.324913
+tool,3,other_tools,force_xy__mean,"[100, 125)",4,-51.345279,3.230584,-15.893499
+tool,3,other_tools,force_xy__mean,"[125, 175)",2,-55.102405,3.230584,-17.056485
+tool,4,other_tools,force_xy__mean,"[0, 25)",1,1.829516,3.044854,0.600855
+tool,4,other_tools,force_xy__mean,"[25, 50)",1,-37.72227,3.044854,-12.388861
+tool,4,other_tools,force_xy__mean,"[50, 75)",11,-24.520701,3.044854,-8.053162
+tool,4,other_tools,force_xy__mean,"[75, 100)",12,11.322327,3.044854,3.718513
+tool,4,other_tools,force_xy__mean,"[100, 125)",3,68.248563,3.044854,22.414398
+tool,4,other_tools,force_xy__mean,"[125, 175)",4,85.30797,3.044854,28.0171
+tool,5,other_tools,force_xy__mean,"[0, 25)",1,-1.009892,3.163474,-0.319235
+tool,5,other_tools,force_xy__mean,"[25, 50)",3,-38.868562,3.163474,-12.286669
+tool,5,other_tools,force_xy__mean,"[50, 75)",10,-3.111,3.163474,-0.983412
+tool,5,other_tools,force_xy__mean,"[75, 100)",12,29.030961,3.163474,9.176923
+tool,5,other_tools,force_xy__mean,"[100, 125)",3,42.604168,3.163474,13.467524
+tool,5,other_tools,force_xy__mean,"[125, 175)",3,-10.207297,3.163474,-3.22661
+tool,6,other_tools,force_xy__mean,"[0, 25)",1,-18.50608,3.069284,-6.029445
+tool,6,other_tools,force_xy__mean,"[25, 50)",1,-44.484614,3.069284,-14.493481
+tool,6,other_tools,force_xy__mean,"[50, 75)",12,-21.716047,3.069284,-7.07528
+tool,6,other_tools,force_xy__mean,"[75, 100)",12,11.763081,3.069284,3.832516
+tool,6,other_tools,force_xy__mean,"[100, 125)",3,61.336382,3.069284,19.983936
+tool,6,other_tools,force_xy__mean,"[125, 175)",3,58.956235,3.069284,19.208463
+tool,7,other_tools,force_xy__mean,"[0, 25)",1,133.555146,3.390445,39.391623
+tool,7,other_tools,force_xy__mean,"[25, 50)",3,97.718699,3.390445,28.821788
+tool,7,other_tools,force_xy__mean,"[50, 75)",7,106.529669,3.390445,31.420553
+tool,7,other_tools,force_xy__mean,"[75, 100)",4,37.201234,3.390445,10.972374
+tool,7,other_tools,force_xy__mean,"[100, 125)",4,3.504991,3.390445,1.033785
+tool,7,other_tools,force_xy__mean,"[125, 175)",2,-15.719499,3.390445,-4.636411
+tool,8,other_tools,force_xy__mean,"[25, 50)",1,143.812099,3.337191,43.093763
+tool,8,other_tools,force_xy__mean,"[50, 75)",7,62.492034,3.337191,18.725941
+tool,8,other_tools,force_xy__mean,"[75, 100)",5,18.509571,3.337191,5.546453
+tool,8,other_tools,force_xy__mean,"[100, 125)",4,-21.116923,3.337191,-6.327755
+tool,8,other_tools,force_xy__mean,"[125, 175)",3,-35.250033,3.337191,-10.562787
+tool,9,other_tools,force_xy__mean,"[0, 25)",1,49.252834,3.276145,15.033779
+tool,9,other_tools,force_xy__mean,"[25, 50)",2,27.510211,3.276145,8.397129
+tool,9,other_tools,force_xy__mean,"[50, 75)",8,56.636058,3.276145,17.287411
+tool,9,other_tools,force_xy__mean,"[75, 100)",4,50.067711,3.276145,15.282509
+tool,9,other_tools,force_xy__mean,"[100, 125)",3,-11.128629,3.276145,-3.396868
+tool,9,other_tools,force_xy__mean,"[125, 175)",3,42.175549,3.276145,12.873531
+tool,1,other_tools,force_xy__mean,all,21,-63.380041,3.271399,-19.373985
+tool,2,other_tools,force_xy__mean,all,21,-48.637999,3.179238,-15.298636
+tool,3,other_tools,force_xy__mean,all,22,-49.594667,3.230584,-15.351611
+tool,4,other_tools,force_xy__mean,all,32,11.757032,3.044854,3.86128
+tool,5,other_tools,force_xy__mean,all,32,9.276143,3.163474,2.932264
+tool,6,other_tools,force_xy__mean,all,32,5.576612,3.069284,1.816909
+tool,7,other_tools,force_xy__mean,all,21,62.085944,3.390445,18.312032
+tool,8,other_tools,force_xy__mean,all,20,24.17932,3.337191,7.245412
+tool,9,other_tools,force_xy__mean,all,21,40.513016,3.276145,12.366064

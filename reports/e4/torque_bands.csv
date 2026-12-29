@@ -1,0 +1,9 @@
+harmonic_of_rev,tone_hz,appears_at_hz,kind,is_tooth_pass,M1_median_share,M2_median_share,M3_median_share
+1,132.75,132.75,below Nyquist,False,0.670662,0.926562,0.323274
+2,265.5,234.5,aliased,False,0.089757,0.000878,0.002799
+3,398.25,101.75,aliased,False,0.019173,0.031466,0.000291
+4,531.0,31.0,aliased,True,0.003454,0.007833,0.002256
+5,663.75,163.75,aliased,False,0.002843,0.001435,0.000299
+6,796.5,203.5,aliased,False,0.058804,0.003218,0.011745
+7,929.25,70.75,aliased,False,0.00081,0.000613,0.017047
+8,1062.0,62.0,aliased,True,0.000611,0.000431,0.000243

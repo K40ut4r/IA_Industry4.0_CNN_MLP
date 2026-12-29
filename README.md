@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E4 (cross-machine diagnostics), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -84,6 +84,14 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **At end of life on an unseen machine the networks are no better than time-only** (22–24 vs. 24 µm), while Random Forest on force features is (15 µm).
 - **The bottleneck is the shift between machines, not model capacity.** Raw signals did not recover what the engineered features missed.
 
+**E4, why the machines behave differently** ([full report](docs/E4_cross_machine_diagnostics.md); diagnostic only, no model trained; signals compared at matched wear):
+
+- **The wear-time relation does not transfer across machines.** M2 (the only tool batch B) reaches 100 µm 1.6× later than M1 and M3; machine and batch cannot be separated. Within a machine, the three tools wear almost identically, which is why time-per-machine wins on a known machine.
+- **The mean Z force is the one signal that behaves the same way everywhere.** It falls with wear on all 9 tools (Spearman −0.98 to −1.00) at nearly the same rate (−0.63 to −0.81 N per µm), and only 11% of its matched-wear variance is between machines.
+- **The XY force level is machine-specific.** At the same wear, M3's is higher (+14.6 µm of wear equivalent, up to +31 µm on new tools) and M1's lower (−21 µm): the force model's errors on those machines. Controller signals are machine fingerprints (94–97% of their matched-wear variance is between machines).
+- **T7's Z force is 10.5 N lower than its sibling tools' at the same wear** (it reads as about 17 µm more worn), not because of a sensor zero offset. Across the 9 tools, the Z-force offset correlates at 0.83 with the Random Forest's bias on an unseen tool.
+- **M2's spindle-torque aliasing** is detectable at the predicted frequencies but small (under 4% of the power), and it is not what makes M2's torque different. M1 shows comparable aliasing-consistent lines.
+
 **E6, unfamiliar-machine detection** ([full report](docs/E6_unfamiliar_results.md)):
 
 - **A new machine is detected from its first layer.** Isolation Forest on controller features flags 99–100% of the runs of every held-out machine, with 1.3% false alarms on new tools of known machines. Controller signals mostly describe the machine: that stops them from transferring, and it makes them a reliable machine fingerprint.
@@ -121,6 +129,7 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | E1 | Time-only baseline; Random Forest, XGBoost and SVR on engineered features |
 | E2 | MLP on engineered features |
 | E3 | 1D CNN on raw signal windows |
+| E4 | Cross-machine diagnostics: wear trajectories, signals at matched wear, error by wear level, sensor offsets, controller aliasing |
 | — | Every model is evaluated with both protocols (cross-tool, cross-machine) and three input sets (force, controller-only, both) |
 | E6 | Unfamiliar-machine detection: does the warning fire when the error is high? |
 | E7 | Explainability: SHAP and permutation importance of the Random Forest, stability across folds, and the source of each machine's bias |

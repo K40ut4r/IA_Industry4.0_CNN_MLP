@@ -811,3 +811,246 @@ stages:
       hash: md5
       md5: 4d45cbde0879a509d2140fb267e2dbbd
       size: 75818
+  e4_raw_probe:
+    cmd: python -m machinaiq.pipelines.e4_raw_probe
+    deps:
+    - path: data/interim/run_index.parquet
+      hash: md5
+      md5: 8d2f295b8c5a14c83031343bea18e1f9
+      size: 3021160
+    - path: src/machinaiq/data/io.py
+      hash: md5
+      md5: 20fc69f94891eb7b77a14db6125d442c
+      size: 2058
+    - path: src/machinaiq/features/signal.py
+      hash: md5
+      md5: 78e9abfc5d41dc8670fac403b7fb8fad
+      size: 4832
+    - path: src/machinaiq/pipelines/e4_raw_probe.py
+      hash: md5
+      md5: 6c2fbb3f7629fab1a9c1d61708081d24
+      size: 3431
+    params:
+      params.yaml:
+        e4.workers: 6
+    outs:
+    - path: data/processed/e4_raw_probe.parquet
+      hash: md5
+      md5: 9a84542e8667bb92379affe57d5d81f6
+      size: 8749325
+  e4_diagnostics:
+    cmd: python -m machinaiq.pipelines.e4_diagnostics
+    deps:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
+    - path: data/processed/e2_predictions.parquet
+      hash: md5
+      md5: 9bb95a684defb0f8937623ca947c0b86
+      size: 392965
+    - path: data/processed/e3_predictions.parquet
+      hash: md5
+      md5: 352c6e29190b523789633b4d7e06a8cf
+      size: 468775
+    - path: data/processed/e4_raw_probe.parquet
+      hash: md5
+      md5: 9a84542e8667bb92379affe57d5d81f6
+      size: 8749325
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: src/machinaiq/analysis/diagnostics.py
+      hash: md5
+      md5: d80f16c06b1e4d73611cc1b74e8888f6
+      size: 9491
+    - path: src/machinaiq/features/signal.py
+      hash: md5
+      md5: 78e9abfc5d41dc8670fac403b7fb8fad
+      size: 4832
+    - path: src/machinaiq/pipelines/e4_diagnostics.py
+      hash: md5
+      md5: 1c8e011e43ba8d84e13f01b602ef899b
+      size: 9225
+    - path: src/machinaiq/pipelines/e4_raw_probe.py
+      hash: md5
+      md5: 6c2fbb3f7629fab1a9c1d61708081d24
+      size: 3431
+    params:
+      params.yaml:
+        e4:
+          workers: 6
+          wear_bin_edges:
+          - 0
+          - 25
+          - 50
+          - 75
+          - 100
+          - 125
+          - 175
+          vb_thresholds:
+          - 50
+          - 100
+          - 125
+          key_features:
+          - force_z__mean
+          - force_xy__mean
+          torque:
+            tooth_hz: 531.0
+            n_edges: 4
+            n_rev_harmonics: 8
+            band_hz: 3.0
+          models:
+          - model: time_only
+            input_set: time
+          - model: time_per_machine
+            input_set: time+machine
+          - model: random_forest
+            input_set: force
+          - model: random_forest
+            input_set: both
+          - model: random_forest
+            input_set: controller
+          - model: cnn
+            input_set: force
+        e7.families:
+          force_xy_level:
+          - force_xy__mean
+          - force_xy__std
+          - force_xy__rms
+          - force_xy__p05
+          - force_xy__p50
+          - force_xy__p95
+          - force_xy__log_power
+          force_xy_spectrum:
+          - force_xy__tooth1_rel
+          - force_xy__tooth2_rel
+          - force_xy__tooth3_rel
+          - force_xy__rev1_rel
+          - force_xy__hf_rel
+          force_z_level:
+          - force_z__mean
+          - force_z__std
+          - force_z__rms
+          - force_z__p05
+          - force_z__p50
+          - force_z__p95
+          force_shape:
+          - force_xy__skew
+          - force_xy__kurt
+          - force_z__skew
+          - force_z__kurt
+          spindle_torque:
+          - ctrl_torque_spindle__mean
+          - ctrl_torque_spindle__std
+          - ctrl_torque_spindle__rms
+          - ctrl_torque_spindle__p05
+          - ctrl_torque_spindle__p50
+          - ctrl_torque_spindle__p95
+          - ctrl_torque_spindle__skew
+          - ctrl_torque_spindle__kurt
+          - ctrl_torque_spindle__rev1_rel
+          - ctrl_torque_spindle__log_power
+          contour_deviation:
+          - ctrl_deviation_xy__mean
+          - ctrl_deviation_xy__std
+          - ctrl_deviation_xy__rms
+          - ctrl_deviation_xy__p05
+          - ctrl_deviation_xy__p50
+          - ctrl_deviation_xy__p95
+          - ctrl_deviation_xy__skew
+          - ctrl_deviation_xy__kurt
+    outs:
+    - path: reports/e4/equivalent_vs_bias.csv
+      hash: md5
+      md5: afd9dc035db4235b68b8fdf1682edd7c
+      size: 1196
+    - path: reports/e4/error_by_wear.csv
+      hash: md5
+      md5: 3cfd7205358b1f7b4fc055c705f7afe4
+      size: 62584
+    - path: reports/e4/machine_shift.csv
+      hash: md5
+      md5: ecf678148ca2b91dd9eac18dd2a28f6f
+      size: 1965
+    - path: reports/e4/sensor_offsets.csv
+      hash: md5
+      md5: d8f167c433508d60b70141e1a9244839
+      size: 1805
+    - path: reports/e4/shift_by_family.csv
+      hash: md5
+      md5: 031bb4dccd88c0920d8846e686b2cbd0
+      size: 2998
+    - path: reports/e4/tool_life.csv
+      hash: md5
+      md5: f335ab9a88dda5d1d0cac923dcaac2e4
+      size: 552
+    - path: reports/e4/tool_shift.csv
+      hash: md5
+      md5: 50891d0ee54379c4acdcd56dda509684
+      size: 4248
+    - path: reports/e4/torque_bands.csv
+      hash: md5
+      md5: a5e207ffb0546f0c5b304c811f9054ac
+      size: 554
+    - path: reports/e4/torque_spectrum.csv
+      hash: md5
+      md5: 53c3e04cd2e881692e3d91d9afb5f0c9
+      size: 4527
+    - path: reports/e4/variance_shares.csv
+      hash: md5
+      md5: 5b8aea655c08003e368adfccca93ada0
+      size: 2541
+    - path: reports/e4/wear_equivalent.csv
+      hash: md5
+      md5: 6e265149b494eae8909deaa40bab7a48
+      size: 22139
+    - path: reports/e4/wear_sensitivity.csv
+      hash: md5
+      md5: 70bbb23cf76a9695ae874ca058d306f3
+      size: 6949
+  e4_plots:
+    cmd: python scripts/plot_e4.py
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: reports/e4/equivalent_vs_bias.csv
+      hash: md5
+      md5: afd9dc035db4235b68b8fdf1682edd7c
+      size: 1196
+    - path: reports/e4/error_by_wear.csv
+      hash: md5
+      md5: 3cfd7205358b1f7b4fc055c705f7afe4
+      size: 62584
+    - path: reports/e4/torque_bands.csv
+      hash: md5
+      md5: a5e207ffb0546f0c5b304c811f9054ac
+      size: 554
+    - path: reports/e4/torque_spectrum.csv
+      hash: md5
+      md5: 53c3e04cd2e881692e3d91d9afb5f0c9
+      size: 4527
+    - path: scripts/plot_e4.py
+      hash: md5
+      md5: 240c88fa0a7e8611cdac0e97532ed2d6
+      size: 6106
+    outs:
+    - path: reports/e4/bias_by_wear.png
+      hash: md5
+      md5: cbd11b80b4bb29f3ecbda227803e7417
+      size: 131213
+    - path: reports/e4/equivalent_vs_bias.png
+      hash: md5
+      md5: ec0bf5882fd6c09e87491aa65a9c1d21
+      size: 69736
+    - path: reports/e4/torque_spectrum.png
+      hash: md5
+      md5: c5989a0a4365595009a46391d0746c5e
+      size: 169321
+    - path: reports/e4/wear_trajectories.png
+      hash: md5
+      md5: 0e94f81a028656f841d558be19351322
+      size: 86940

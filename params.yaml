@@ -77,6 +77,33 @@ e8:
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
 
+e4:
+  # Diagnostic only: compares machines and tools at matched wear; trains no model. Uses e7.families.
+  # Questions fixed before running:
+  #  Q1 how tool life and wear trajectories differ by machine (and batch, confounded with M2);
+  #  Q2 where along tool life each machine's errors arise, for the saved E1–E3 predictions;
+  #  Q3 which feature families differ between machines, and between tools of one machine, at matched wear;
+  #  Q4 whether the M2 spindle torque shows the aliasing reported in the dataset article;
+  #  Q5 whether dynamometer zero offsets could explain machine or tool shifts (T7 under LOTO).
+  workers: 6
+  wear_bin_edges: [0, 25, 50, 75, 100, 125, 175]
+  vb_thresholds: [50, 100, 125]
+  # Converted to µm of wear with the reference's slope. Only features that track wear with the same
+  # sign on every tool (see wear_sensitivity); contour deviation does not, so it has no µm scale.
+  key_features: [force_z__mean, force_xy__mean]
+  torque:
+    tooth_hz: 531.0      # tooth-pass frequency measured on every run (features.force_tooth_hz)
+    n_edges: 4
+    n_rev_harmonics: 8   # spindle-revolution harmonics 1..8 (8 = second tooth-pass harmonic)
+    band_hz: 3.0         # +/- band around the frequency where each harmonic appears
+  models:
+    - { model: time_only, input_set: time }
+    - { model: time_per_machine, input_set: time+machine }
+    - { model: random_forest, input_set: force }
+    - { model: random_forest, input_set: both }
+    - { model: random_forest, input_set: controller }
+    - { model: cnn, input_set: force }
+
 e7:
   # Explains the E1 Random Forest (same settings and seed as e1); never retrains anything into E1.
   # Questions fixed before running:
