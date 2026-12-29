@@ -114,3 +114,29 @@ stages:
     outs:
       - reports/e3/sensitivity_patience20.csv:
           cache: false
+
+  e6_unfamiliar:
+    cmd: python -m machinaiq.pipelines.e6_unfamiliar
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - src/machinaiq/pipelines/e6_unfamiliar.py
+      - src/machinaiq/models/novelty.py
+    params:
+      - e6
+    outs:
+      - data/processed/e6_scores.parquet
+      - reports/e6/fold_metrics.csv:
+          cache: false
+      - reports/e6/summary.csv:
+          cache: false
+
+  e6_plots:
+    cmd: python scripts/plot_e6.py
+    deps:
+      - data/processed/e6_scores.parquet
+      - data/processed/e1_predictions.parquet
+      - scripts/plot_e6.py
+    outs:
+      - reports/e6/lomo_unfamiliarity.png:
+          cache: false

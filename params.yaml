@@ -50,3 +50,17 @@ e3:
   max_epochs: 40
   patience: 6
   seed: 0
+
+e6:
+  # Unfamiliarity detectors. Threshold = quantile of scores on the inner validation tool (a new tool of
+  # a known machine), so the test fold never sets it. Fixed settings, no tuning.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  detectors: [mahalanobis, knn, isolation_forest]
+  # inner_tool: pre-registered (one inner validation tool). cv_tools: added after seeing that result;
+  # see docs/E6_unfamiliar_results.md.
+  threshold_modes: [inner_tool, cv_tools]
+  quantile: 0.95
+  knn_k: 10
+  if_n_estimators: 200
+  seed: 42

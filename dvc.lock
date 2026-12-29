@@ -322,3 +322,76 @@ stages:
       hash: md5
       md5: fe7597abf3a99088aeb78086cd8a4404
       size: 1297
+  e6_unfamiliar:
+    cmd: python -m machinaiq.pipelines.e6_unfamiliar
+    deps:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: src/machinaiq/models/novelty.py
+      hash: md5
+      md5: 3dd9524337a9d088d8c2d4cf1086e478
+      size: 2418
+    - path: src/machinaiq/pipelines/e6_unfamiliar.py
+      hash: md5
+      md5: d842da061a73a54f9d6535a56109a57e
+      size: 9698
+    params:
+      params.yaml:
+        e6:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          detectors:
+          - mahalanobis
+          - knn
+          - isolation_forest
+          threshold_modes:
+          - inner_tool
+          - cv_tools
+          quantile: 0.95
+          knn_k: 10
+          if_n_estimators: 200
+          seed: 42
+    outs:
+    - path: data/processed/e6_scores.parquet
+      hash: md5
+      md5: 935fa379c2a2758faeb5ade1e8389e3b
+      size: 2507577
+    - path: reports/e6/fold_metrics.csv
+      hash: md5
+      md5: 36c44e165f914471673a1f56dbee307d
+      size: 22201
+    - path: reports/e6/summary.csv
+      hash: md5
+      md5: 61a4f35b3e5655e794fe815e8f05d0d7
+      size: 3874
+  e6_plots:
+    cmd: python scripts/plot_e6.py
+    deps:
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
+    - path: data/processed/e6_scores.parquet
+      hash: md5
+      md5: 935fa379c2a2758faeb5ade1e8389e3b
+      size: 2507577
+    - path: scripts/plot_e6.py
+      hash: md5
+      md5: 8f8d741a1ac7b770539d13a1bf78d955
+      size: 2740
+    outs:
+    - path: reports/e6/lomo_unfamiliarity.png
+      hash: md5
+      md5: 1749c0c3fd8f8b18b1b2948b5551c0c3
+      size: 190695

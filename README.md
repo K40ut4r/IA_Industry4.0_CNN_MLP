@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP) and E3 (1D CNN) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN) and E6 (unfamiliar-machine detection) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -83,6 +83,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **The CNN is more even across unseen machines** (16.7 / 14.3 / 16.1 µm on M1 / M2 / M3 vs. 9.1 / 6.2 / 22.3 for Random Forest), so its worst case is better, but with three machines that is not an established advantage.
 - **At end of life on an unseen machine the networks are no better than time-only** (22–24 vs. 24 µm), while Random Forest on force features is (15 µm).
 - **The bottleneck is the shift between machines, not model capacity.** Raw signals did not recover what the engineered features missed.
+
+**E6, unfamiliar-machine detection** ([full report](docs/E6_unfamiliar_results.md)):
+
+- **A new machine is detected from its first layer.** Isolation Forest on controller features flags 99–100% of the runs of every held-out machine, with 1.3% false alarms on new tools of known machines. Controller signals mostly describe the machine: that stops them from transferring, and it makes them a reliable machine fingerprint.
+- **"Unfamiliar" is not "wrong".** The warning fires on all three new machines, including the two where the force-based model is accurate. It means "new machine, verify with a measurement", not "the prediction is wrong".
+- **Within a machine, the score barely tracks the prediction error** (correlations −0.36 to +0.61). The force-based score fired mainly on the one machine where the force model failed (M3), but only under a threshold revised after seeing results. That is a hypothesis to test on new data, not a finding.
+- **Calibrating the threshold on one validation tool was unreliable** (thresholds varied about 5×). Pooling held-out scores from all training tools fixed it. That revision is reported as post hoc, next to the pre-registered result.
 
 ## Planned experiments
 
