@@ -41,11 +41,18 @@ stages:
       hash: md5
       md5: 20fc69f94891eb7b77a14db6125d442c
       size: 2058
-    - path: src/machinaiq/features
+    - path: src/machinaiq/features/build.py
       hash: md5
-      md5: 3a416c4354a79a0c3d28e0534c76d086.dir
-      size: 7807
-      nfiles: 4
+      md5: f22d8a22703058352f08160c0738a4d6
+      size: 2103
+    - path: src/machinaiq/features/leakage.py
+      hash: md5
+      md5: 900bbb0544d240fc99fdf775299048f9
+      size: 827
+    - path: src/machinaiq/features/signal.py
+      hash: md5
+      md5: 78e9abfc5d41dc8670fac403b7fb8fad
+      size: 4832
     params:
       params.yaml:
         features:
@@ -64,17 +71,17 @@ stages:
       size: 2310794
     - path: src/machinaiq/evaluation
       hash: md5
-      md5: 729a398b3f195cefb7018ca4c8ffb144.dir
-      size: 3477
-      nfiles: 3
+      md5: 9a250a43907126320db4d05e0a231674.dir
+      size: 5158
+      nfiles: 4
     - path: src/machinaiq/models/classical.py
       hash: md5
       md5: 469a9550b322bccea11d5e2365991415
       size: 2834
     - path: src/machinaiq/pipelines/e1_classical.py
       hash: md5
-      md5: e5f03e6c84af66e88c5cdcc5046f07c3
-      size: 7035
+      md5: 592cafabc5c5e309c6c79a427038f81c
+      size: 6086
     params:
       params.yaml:
         e1:
@@ -104,12 +111,12 @@ stages:
     outs:
     - path: data/processed/e1_predictions.parquet
       hash: md5
-      md5: 0428e50afe36d4a7d65a336d09c1a938
-      size: 1448250
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
     - path: reports/e1/fold_metrics.csv
       hash: md5
-      md5: d20864489f7a3df055c94c9048578732
-      size: 15884
+      md5: 1050033b8329644204f8c1c1003557ce
+      size: 15885
     - path: reports/e1/summary.csv
       hash: md5
       md5: ae446d86b62bc443491d2c894f1a9edf
@@ -119,8 +126,8 @@ stages:
     deps:
     - path: data/processed/e1_predictions.parquet
       hash: md5
-      md5: 0428e50afe36d4a7d65a336d09c1a938
-      size: 1448250
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
     - path: scripts/plot_e1.py
       hash: md5
       md5: 4796dbbe658cd6b311a088736089dfe9
@@ -130,3 +137,188 @@ stages:
       hash: md5
       md5: 7e28ad4b1dd2bffec98d7c004699ae26
       size: 160053
+  windows:
+    cmd: python -m machinaiq.features.windows
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: src/machinaiq/features/signal.py
+      hash: md5
+      md5: 78e9abfc5d41dc8670fac403b7fb8fad
+      size: 4832
+    - path: src/machinaiq/features/windows.py
+      hash: md5
+      md5: fa050513f37c8890422e2ab50998d8bf
+      size: 3865
+    params:
+      params.yaml:
+        windows:
+          workers: 6
+          force_windows: 8
+          force_length: 1000
+          ctrl_windows: 3
+          ctrl_length: 512
+    outs:
+    - path: data/processed/windows.npz
+      hash: md5
+      md5: 0c3d5b8f1ec1e390b7ea742afb5612d5
+      size: 245348056
+  e2_mlp:
+    cmd: python -m machinaiq.pipelines.e2e3_neural --experiment mlp
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: reports/e1/fold_metrics.csv
+      hash: md5
+      md5: 1050033b8329644204f8c1c1003557ce
+      size: 15885
+    - path: src/machinaiq/evaluation
+      hash: md5
+      md5: 9a250a43907126320db4d05e0a231674.dir
+      size: 5158
+      nfiles: 4
+    - path: src/machinaiq/models/nn.py
+      hash: md5
+      md5: c394d67108fb649dad2d2cdf86c9a4a3
+      size: 5939
+    - path: src/machinaiq/pipelines/e2e3_neural.py
+      hash: md5
+      md5: e44a3ac0009d83d2cec0debb79a07344
+      size: 9506
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          hidden:
+          - 128
+          - 64
+          dropout: 0.1
+          lr: 0.001
+          batch_size: 256
+          max_epochs: 200
+          patience: 15
+          seeds: 5
+    outs:
+    - path: data/processed/e2_predictions.parquet
+      hash: md5
+      md5: 9bb95a684defb0f8937623ca947c0b86
+      size: 392965
+    - path: reports/e2/fold_metrics.csv
+      hash: md5
+      md5: 648c5e4763221792424fab8bd271a5c7
+      size: 4246
+    - path: reports/e2/summary.csv
+      hash: md5
+      md5: 2732a764e29d8e8e2fbf24453fb55e7b
+      size: 1103
+  e3_cnn:
+    cmd: python -m machinaiq.pipelines.e2e3_neural --experiment cnn
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: data/processed/windows.npz
+      hash: md5
+      md5: 0c3d5b8f1ec1e390b7ea742afb5612d5
+      size: 245348056
+    - path: reports/e1/fold_metrics.csv
+      hash: md5
+      md5: 1050033b8329644204f8c1c1003557ce
+      size: 15885
+    - path: src/machinaiq/evaluation
+      hash: md5
+      md5: 9a250a43907126320db4d05e0a231674.dir
+      size: 5158
+      nfiles: 4
+    - path: src/machinaiq/models/nn.py
+      hash: md5
+      md5: c394d67108fb649dad2d2cdf86c9a4a3
+      size: 5939
+    - path: src/machinaiq/pipelines/e2e3_neural.py
+      hash: md5
+      md5: e44a3ac0009d83d2cec0debb79a07344
+      size: 9506
+    params:
+      params.yaml:
+        e3:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          dropout: 0.2
+          lr: 0.001
+          batch_size: 256
+          max_epochs: 40
+          patience: 6
+          seed: 0
+    outs:
+    - path: data/processed/e3_predictions.parquet
+      hash: md5
+      md5: 352c6e29190b523789633b4d7e06a8cf
+      size: 468775
+    - path: reports/e3/fold_metrics.csv
+      hash: md5
+      md5: bedc36b067acfe9c1d237cbb7388cc82
+      size: 4256
+    - path: reports/e3/summary.csv
+      hash: md5
+      md5: 6f3f85f8bdc0b5b2a7ae4f9a31e03b49
+      size: 1106
+  e3_patience_check:
+    cmd: python scripts/e3_patience_check.py
+    deps:
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: data/processed/windows.npz
+      hash: md5
+      md5: 0c3d5b8f1ec1e390b7ea742afb5612d5
+      size: 245348056
+    - path: scripts/e3_patience_check.py
+      hash: md5
+      md5: 24c9d6d7630853f05fe5adae0188ebdf
+      size: 1155
+    - path: src/machinaiq/models/nn.py
+      hash: md5
+      md5: c394d67108fb649dad2d2cdf86c9a4a3
+      size: 5939
+    - path: src/machinaiq/pipelines/e2e3_neural.py
+      hash: md5
+      md5: e44a3ac0009d83d2cec0debb79a07344
+      size: 9506
+    params:
+      params.yaml:
+        e3:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          dropout: 0.2
+          lr: 0.001
+          batch_size: 256
+          max_epochs: 40
+          patience: 6
+          seed: 0
+    outs:
+    - path: reports/e3/sensitivity_patience20.csv
+      hash: md5
+      md5: fe7597abf3a99088aeb78086cd8a4404
+      size: 1297

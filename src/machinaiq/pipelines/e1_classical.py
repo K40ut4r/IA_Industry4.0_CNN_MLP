@@ -26,6 +26,7 @@ import pandas as pd
 from machinaiq.config import PROJECT_ROOT, params
 from machinaiq.evaluation.metrics import regression_report
 from machinaiq.evaluation.splits import grouped_folds
+from machinaiq.evaluation.tracking import log_experiment, tracking_uri
 from machinaiq.features.leakage import assert_no_leakage
 from machinaiq.features.signal import feature_groups
 from machinaiq.models.classical import (
@@ -106,27 +107,6 @@ def summarize(fold_metrics: pd.DataFrame) -> pd.DataFrame:
     return out.round(2).reset_index().sort_values(["protocol", "layer_mae_mean"])
 
 
-def log_mlflow(fold_metrics: pd.DataFrame, summary: pd.DataFrame, cfg: dict, tracking_uri: str) -> None:
-    import mlflow
-
-    mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment("E1_classical")
-    for (protocol, model, input_set), g in fold_metrics.groupby(["protocol", "model", "input_set"]):
-        with mlflow.start_run(run_name=f"{protocol}|{model}|{input_set}"):
-            mlflow.set_tags(
-                {"protocol": protocol, "model": model, "input_set": input_set, "experiment": "E1"}
-            )
-            mlflow.log_params({"seed": cfg["seed"], **cfg["models"].get(model, {})})
-            for _, r in g.iterrows():
-                for m in ("layer_mae", "layer_rmse", "layer_bias", "run_mae", "eol_layer_mae"):
-                    mlflow.log_metric(f"{r.fold}_{m}", r[m])
-            s = summary[
-                (summary.protocol == protocol) & (summary.model == model) & (summary.input_set == input_set)
-            ]
-            for c in ("layer_mae_mean", "layer_mae_std", "layer_mae_worst", "abs_bias_mean"):
-                mlflow.log_metric(c, float(s[c].iloc[0]))
-
-
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root", type=Path, default=PROJECT_ROOT)
@@ -142,7 +122,8 @@ def main(argv: list[str] | None = None) -> None:
     summary.to_csv(out / "summary.csv", index=False, lineterminator="\n")
     preds.to_parquet(args.root / "data" / "processed" / "e1_predictions.parquet", index=False)
     if not args.no_mlflow:
-        log_mlflow(fold_metrics, summary, cfg, f"sqlite:///{(args.root / 'mlflow.db').as_posix()}")
+        run_params = {m: {"seed": cfg["seed"], **hp} for m, hp in cfg["models"].items()}
+        log_experiment("E1_classical", fold_metrics, summary, run_params, tracking_uri(args.root))
     print(summary.to_string(index=False))
 
 

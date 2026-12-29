@@ -23,6 +23,8 @@ dependencies = [
 dev = ["pytest>=8", "ruff>=0.6"]
 ml = ["scikit-learn>=1.5", "xgboost>=2.0"]
 tracking = ["mlflow>=2.15"]
+# Install the CUDA or CPU build from the PyTorch index first (see README); this only pins the API.
+dl = ["torch>=2.4"]
 pipeline = ["dvc>=3.50"]
 
 [tool.setuptools.packages.find]

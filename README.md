@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit) and E1 (baselines and classical models) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP) and E3 (1D CNN) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -32,7 +32,8 @@ The dataset is not stored in Git. The first-pass audit is in [docs/E0_data_audit
 ```bash
 conda env create -f environment.yml
 conda activate machinaiq
-pip install -e ".[dev,ml,tracking,pipeline]"
+pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU build (CPU: .../whl/cpu)
+pip install -e ".[dev,ml,dl,tracking,pipeline]"
 ```
 
 **Getting the data.** Download *Download All* (9.08 GB) from the [Mendeley page](https://data.mendeley.com/datasets/zpxs87bjt8/3) and extract it so that `filelist.csv` and the `.h5` files sit in one folder. Then point `data/raw` at that folder:
@@ -75,6 +76,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **Unseen machine (leave-one-machine-out):** no method transfers reliably. Time-only fails on M2 (23.7 µm, whose tools lasted about 50% longer); force models fix M2 (6.2 µm) but overestimate on M3 (22.3 µm).
 - **End of life (VB ≥ 100 µm) on an unseen machine:** force features beat time-only on all three held-out machines (12–20 vs. 20–27 µm). They are the more useful evidence where inspection decisions are made, but the errors are still large.
 - **Controller-only models do not transfer across machines without calibration** (errors of ±50 µm).
+
+**E2 and E3, neural networks** ([full report](docs/E2_E3_neural_results.md)):
+
+- **Neither the MLP (on the same features) nor the 1D CNN (on raw force and controller windows) beats E1's Random Forest**: 7.6 vs. 6.3 µm at best on a known machine, 14.8 vs. 12.5 µm on an unseen machine.
+- **The CNN is more even across unseen machines** (16.7 / 14.3 / 16.1 µm on M1 / M2 / M3 vs. 9.1 / 6.2 / 22.3 for Random Forest), so its worst case is better, but with three machines that is not an established advantage.
+- **At end of life on an unseen machine the networks are no better than time-only** (22–24 vs. 24 µm), while Random Forest on force features is (15 µm).
+- **The bottleneck is the shift between machines, not model capacity.** Raw signals did not recover what the engineered features missed.
 
 ## Planned experiments
 

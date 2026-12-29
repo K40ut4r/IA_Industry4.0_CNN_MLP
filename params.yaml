@@ -20,3 +20,33 @@ e1:
     random_forest: { n_estimators: 300, min_samples_leaf: 5, max_features: 0.5 }
     xgboost: { n_estimators: 400, max_depth: 4, learning_rate: 0.05, subsample: 0.8, colsample_bytree: 0.8 }
     svr: { C: 30.0, epsilon: 2.0, gamma: scale }
+
+windows:
+  workers: 6
+  force_windows: 8      # per run
+  force_length: 1000    # samples at 5 kHz = 0.2 s, about 106 tooth passes
+  ctrl_windows: 3       # per run
+  ctrl_length: 512      # samples at 500 Hz, about 1 s
+
+e2:
+  # MLP on the E1 features. Fixed hyperparameters; early stopping on an inner validation tool.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  hidden: [128, 64]
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 200
+  patience: 15
+  seeds: 5
+
+e3:
+  # 1D CNN on raw windows. Fixed hyperparameters; early stopping on an inner validation tool.
+  protocols: [leave_one_tool_out, leave_one_machine_out]
+  input_sets: [force, controller, both]
+  dropout: 0.2
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 40
+  patience: 6
+  seed: 0
