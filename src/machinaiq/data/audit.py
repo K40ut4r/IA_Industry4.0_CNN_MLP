@@ -111,8 +111,9 @@ def main(argv: list[str] | None = None) -> None:
     (args.out_dir / "reports").mkdir(parents=True, exist_ok=True)
     index.to_parquet(args.out_dir / "data" / "interim" / "run_index.parquet", index=False)
     summary = summarize_index(index)
+    # LF on every OS, so the DVC hash matches the Git checkout everywhere.
     (args.out_dir / "reports" / "audit_summary.json").write_text(
-        json.dumps(summary, indent=2), encoding="utf-8"
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"audited {summary['n_runs']} runs, {summary['n_tools']} tools, {summary['n_layers']} layers")
 

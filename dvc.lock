@@ -13,8 +13,8 @@ stages:
       size: 241722
     - path: src/machinaiq/data
       hash: md5
-      md5: 4cc34940a511dcb73771944295907a7a.dir
-      size: 11055
+      md5: 095db0560f60f33bb8c4cadcfe1fc457.dir
+      size: 11151
       nfiles: 5
     params:
       params.yaml:
@@ -28,5 +28,5 @@ stages:
       size: 3021160
     - path: reports/audit_summary.json
       hash: md5
-      md5: 6284361fe4e22267d581eda9528d5610
-      size: 1849
+      md5: 306d37391486a20d4fd34c29c83d607c
+      size: 1756
