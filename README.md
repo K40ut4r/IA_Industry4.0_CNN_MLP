@@ -2,7 +2,7 @@
 
 *From industrial sensor data to explainable operational decisions.*
 
-> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E4 (cross-machine diagnostics), E5 (sensor configurations), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration) and E9 (label robustness) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
+> **Status: rebuild in progress.** E0 (dataset audit), E1 (baselines and classical models), E2 (MLP), E3 (1D CNN), E4 (cross-machine diagnostics), E5 (sensor configurations), E6 (unfamiliar-machine detection), E7 (explainability), E8 (early-run recalibration), E9 (label robustness) and E10 (intervals and inspection decisions) are done. Every number here comes from a reproducible, grouped-validation pipeline (`dvc repro`).
 
 MachinaIQ is a decision-support platform for CNC milling. It estimates tool flank wear from machine signals, flags operating conditions the models have not seen before, explains which signals drive an estimate, and ranks tools for inspection. The engineer stays in control: the platform provides evidence and recommendations, never maintenance orders.
 
@@ -65,7 +65,7 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **Mandatory time-only baseline.** Cumulative contact time and the run index are encoded in the file names and are excluded from model features. A time-only model is the bar that sensor models have to beat.
 - **Interpolated labels are treated as a limitation, not hidden.** Most VB labels are interpolated between microscope measurements, and the dataset does not mark which runs were measured ([E0](docs/E0_data_audit.md), [E9](docs/E9_label_robustness.md)). Results are reported at layer level, and E9 checks how sensitive the conclusions are to label errors. That is a sensitivity analysis, not validation against measured values.
 - **Per-fold reporting.** Three machines give three folds, so every fold is reported with its sample counts. Nothing is claimed about machines in general.
-- **Uncertainty is measured, not promised.** Prediction intervals (planned, E10) will have their coverage checked on the held-out machine.
+- **Uncertainty is measured, not promised.** E10's prediction intervals have their coverage measured on held-out tools and machines, with no formal guarantee claimed: with 9 tools nested in 3 machines, none can be supported.
 - **Unflattering results are reported.** An anomaly is not a failure, and a feature attribution is not a cause.
 
 ## Results so far
@@ -91,6 +91,13 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 - **The XY force level is machine-specific.** At the same wear, M3's is higher (+14.6 µm of wear equivalent, up to +31 µm on new tools) and M1's lower (−21 µm): the force model's errors on those machines. Controller signals are machine fingerprints (94–97% of their matched-wear variance is between machines).
 - **T7's Z force is 10.5 N lower than its sibling tools' at the same wear** (it reads as about 17 µm more worn), not because of a sensor zero offset. Across the 9 tools, the Z-force offset correlates at 0.83 with the Random Forest's bias on an unseen tool.
 - **M2's spindle-torque aliasing** is detectable at the predicted frequencies but small (under 4% of the power), and it is not what makes M2's torque different. M1 shows comparable aliasing-consistent lines.
+
+**E10, intervals and inspection decisions** ([full report](docs/E10_intervals_inspection.md); cross-fitted, tool-level calibrated intervals around the force Random Forest; **no formal coverage guarantee**, coverage is measured):
+
+- **Known machine:** 97.7–100% coverage at a nominal 90% target, but 45–67 µm wide. The sensor-free time-per-machine interval is narrower (30 µm, 99%).
+- **Unseen machine, calibrated on known machines only:** under-covers (87% overall, 63% on M3). **Cross-machine calibration** restores coverage (97.7%) by doubling the width (111 µm).
+- **Inspection rule** (inspect when the upper bound reaches 100 µm): no interval policy missed a worn tool, while the point estimate alone missed 2 of 9 unseen tools and all M1 tools on an unseen machine.
+- **The E6 alarm** fired on all 9 unfamiliar-machine cases and on no known-machine tool. On an unfamiliar machine the system becomes about as costly as always inspecting, until 8 simulated inspections calibrate it.
 
 **E5, which sensor configuration to deploy** ([full report](docs/E5_sensor_configurations.md); consolidation of saved results, no model trained; ranking criteria fixed before running):
 
@@ -143,7 +150,7 @@ MACHINAIQ_RAW_DIR=/path/to/data pytest     # also re-checks the audit numbers on
 | E7 | Explainability: SHAP and permutation importance of the Random Forest, stability across folds, and the source of each machine's bias |
 | E8 | Early-run recalibration on a new machine |
 | E9 | Robustness of the conclusions to label construction (measured values are not identifiable) |
-| E10 | Group-calibrated prediction intervals (coverage measured on the held-out machine) and a transparent inspection-priority score |
+| E10 | Cross-fitted, tool-level calibrated intervals (coverage measured, no formal guarantee) and a transparent inspection rule tied to the E6 alarm |
 
 ## Scope change: MATWI → Hannover
 
