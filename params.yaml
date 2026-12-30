@@ -77,6 +77,41 @@ e8:
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
 
+platform:
+  # Replay platform artifacts (one bundle per evaluated fold). Every other setting is taken from the
+  # e1, e6 and e10 blocks so the platform cannot drift from the experiments.
+  e1_tol: 1.0e-9    # max abs difference to the saved E1 predictions, um
+  compress: 3       # joblib compression level of the bundles
+  n_jobs: 4
+
+e10:
+  # Cross-fitted, tool-level calibrated intervals around the E1 Random Forest (force) and an inspection
+  # policy. Fixed before running (design reviewed 2026-12-29). No interval carries a formal
+  # finite-sample guarantee; 0.9 and 0.8 are nominal targets, coverage is measured.
+  base: {model: random_forest, input_set: force}
+  time_models:   # reference, method A only, same nesting
+    leave_one_tool_out: [time_per_machine, time+machine]
+    leave_one_machine_out: [time_only, time]
+  alphas: [0.1, 0.2]
+  methods: [abs, band, norm, qrf, cv_plus, cv_plus_clipped]
+  sigma_floor: 1.0          # um, for the normalized method
+  band_edges: [50, 100]     # predicted-wear bands for method B
+  band_min_layers: 3        # a tool contributes to a band with at least this many layers in it
+  band_min_tools: 3         # fewer contributing tools -> method A's q, flagged
+  eval_band_edges: [50, 100]  # true-wear bands for reporting coverage
+  repro_tol: 1.0e-9
+  n_jobs: 6
+  n_boot: 2000
+  seed: 42
+  label_draws: 100          # per E9 scenario x sigma; all labels (calibration and test) perturbed
+  label_methods: [abs, band, qrf]
+  policy:
+    primary: {method: abs, alpha: 0.1}
+    margins: [0.0, 10.0]    # inspect when the decision value reaches 100 um minus the margin
+    calibration_layers: 8   # from E8: smallest n where offset recalibration beats none on mean and worst machine
+    selections: [e6_cv_tools, e6_inner_tool, never_alarm, always_alarm]
+    alarm: {input_set: controller, detector: isolation_forest, first_layer_share: 0.5}
+
 e5:
   # Consolidation of saved E1–E9 results by sensor configuration; trains nothing.
   # Question: which sensor configuration gives the best balance of accuracy, cross-machine

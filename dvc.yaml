@@ -355,3 +355,78 @@ stages:
     outs:
       - reports/e5/sensor_configurations.png:
           cache: false
+
+  e10_intervals:
+    cmd: python -m machinaiq.pipelines.e10_intervals
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - data/processed/e6_scores.parquet
+      - src/machinaiq/pipelines/e10_intervals.py
+      - src/machinaiq/analysis/intervals.py
+      - src/machinaiq/analysis/label_robustness.py
+    params:
+      - e10
+      - e1.models.random_forest
+      - e1.seed
+      - e9.seed
+      - e9.scenarios
+    outs:
+      - data/processed/e10_nested_predictions.parquet
+      - data/processed/e10_intervals.parquet
+      - reports/e10/reproduction.csv:
+          cache: false
+      - reports/e10/quantiles.csv:
+          cache: false
+      - reports/e10/coverage.csv:
+          cache: false
+      - reports/e10/bootstrap.csv:
+          cache: false
+      - reports/e10/naive_vs_cross.csv:
+          cache: false
+      - reports/e10/label_sensitivity.csv:
+          cache: false
+      - reports/e10/policy_cases.csv:
+          cache: false
+      - reports/e10/policy_summary.csv:
+          cache: false
+      - reports/e10/alarm_effect.csv:
+          cache: false
+
+  e10_plots:
+    cmd: python scripts/plot_e10.py
+    deps:
+      - reports/e10/coverage.csv
+      - data/processed/e10_intervals.parquet
+      - scripts/plot_e10.py
+    outs:
+      - reports/e10/coverage_width.png:
+          cache: false
+      - reports/e10/trajectories.png:
+          cache: false
+
+  platform_artifacts:
+    cmd: python -m machinaiq.pipelines.platform_artifacts
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - data/processed/e6_scores.parquet
+      - data/processed/e10_nested_predictions.parquet
+      - reports/e10/quantiles.csv
+      - src/machinaiq/pipelines/platform_artifacts.py
+      - src/machinaiq/serving/contract.py
+      - src/machinaiq/pipelines/e6_unfamiliar.py
+      - src/machinaiq/models/classical.py
+      - src/machinaiq/models/novelty.py
+      - src/machinaiq/analysis/intervals.py
+      - src/machinaiq/features/signal.py
+    params:
+      - platform
+      - e1.models.random_forest
+      - e1.seed
+      - e6
+      - e10
+    outs:
+      - artifacts/platform
+      - reports/platform/manifest.json:
+          cache: false

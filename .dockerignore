@@ -1,0 +1,11 @@
+# Images hold code and pinned dependencies only; data, models and reports are mounted at run time.
+*
+!docker/requirements-api.txt
+!docker/requirements-dashboard.txt
+!docker/constraints.txt
+!src/machinaiq/**
+!params.yaml
+!configs/**
+!.streamlit/config.toml
+**/__pycache__
+**/*.pyc

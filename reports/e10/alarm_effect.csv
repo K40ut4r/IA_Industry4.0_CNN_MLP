@@ -1,0 +1,17 @@
+protocol,policy,alpha,selection,margin,primary,tool_evaluations,missed_tools,missed_worn_layers,unnecessary_inspections_per_tool,lead_time_s_mean,lead_time_s_min,never_flagged,label_censored,cases,alarm_rate,calibration_inspections_per_case
+leave_one_machine_out,interval:abs,0.1,always_alarm,0.0,True,27,0,0,16.185185,2660.466048,463.297338,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,always_alarm,10.0,True,27,0,0,17.407407,2860.194596,1181.437417,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,e6_cv_tools,0.0,True,27,0,0,16.185185,2660.466048,463.297338,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,e6_cv_tools,10.0,True,27,0,0,17.407407,2860.194596,1181.437417,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,e6_inner_tool,0.0,True,27,0,0,16.185185,2660.466048,463.297338,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,e6_inner_tool,10.0,True,27,0,0,17.407407,2860.194596,1181.437417,0,0,9,1.0,8.0
+leave_one_machine_out,interval:abs,0.1,never_alarm,0.0,True,27,0,0,9.888889,1596.355673,629.324704,0,0,9,0.0,0.0
+leave_one_machine_out,interval:abs,0.1,never_alarm,10.0,True,27,0,0,13.333333,2152.120315,1073.65009,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,always_alarm,0.0,True,9,0,0,8.777778,1424.382959,534.156351,0,0,9,1.0,8.0
+leave_one_tool_out,interval:abs,0.1,always_alarm,10.0,True,9,0,0,12.777778,2092.658695,1251.785958,0,0,9,1.0,8.0
+leave_one_tool_out,interval:abs,0.1,e6_cv_tools,0.0,True,9,0,0,9.333333,1481.661436,773.220451,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,e6_cv_tools,10.0,True,9,0,0,12.666667,2036.895912,1251.785958,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,e6_inner_tool,0.0,True,9,0,0,9.333333,1481.661436,773.220451,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,e6_inner_tool,10.0,True,9,0,0,12.666667,2036.895912,1251.785958,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,never_alarm,0.0,True,9,0,0,9.333333,1481.661436,773.220451,0,0,9,0.0,0.0
+leave_one_tool_out,interval:abs,0.1,never_alarm,10.0,True,9,0,0,12.666667,2036.895912,1251.785958,0,0,9,0.0,0.0

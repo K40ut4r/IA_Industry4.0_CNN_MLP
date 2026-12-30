@@ -28,6 +28,10 @@ dl = ["torch>=2.4"]
 # SHAP explanations (E7).
 explain = ["shap>=0.46"]
 pipeline = ["dvc>=3.50"]
+# Platform API (kept out of the research extras).
+platform = ["fastapi>=0.110", "uvicorn>=0.30", "pydantic>=2", "prometheus-client>=0.20"]
+# Dashboard: a client of the platform API (no model code).
+dashboard = ["streamlit>=1.40", "plotly>=5.20", "requests>=2.31"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
