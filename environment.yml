@@ -1,6 +1,11 @@
 # Local development environment (Windows/Linux).
-#   conda env create -f environment.yml && conda activate machinaiq && pip install -e ".[dev,ml,dl,tracking,pipeline]"
-#   (install torch first: pip install torch --index-url https://download.pytorch.org/whl/cu128)
+#   conda env create -f environment.yml && conda activate machinaiq
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128   # first; CPU: .../whl/cpu
+#   pip install -e ".[dev,ml,dl,tracking,pipeline,explain,platform,dashboard]"
+# Extras (pyproject.toml): dev = tests and lint; ml = scikit-learn, XGBoost; dl = PyTorch (E2, E3);
+# tracking = MLflow; pipeline = DVC; explain = SHAP (E7 and the API's explanations);
+# platform = FastAPI, Uvicorn, Prometheus client; dashboard = Streamlit, Plotly, requests.
+# Building and serving the platform needs no dl or tracking: see docs/deployment.md.
 # OpenBLAS is pinned on purpose: on this project's Windows machine, MKL 2026.3 crashed on any
 # matrix product (0xc06d007f, a delay-loaded DLL that was not found).
 name: machinaiq
