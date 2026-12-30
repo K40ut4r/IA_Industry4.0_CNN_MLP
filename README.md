@@ -2,7 +2,7 @@
 
 *From CNC milling signals to explainable, uncertainty-aware inspection decisions, with the evidence to check every one.*
 
-[![CI](https://github.com/K40ut4r/IA_Industry4.0_CNN_MLP/actions/workflows/ci.yml/badge.svg)](https://github.com/K40ut4r/IA_Industry4.0_CNN_MLP/actions/workflows/ci.yml)
+[![CI](https://github.com/K40ut4r/MachinaIQ/actions/workflows/ci.yml/badge.svg)](https://github.com/K40ut4r/MachinaIQ/actions/workflows/ci.yml)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
 ![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)
 
@@ -174,4 +174,4 @@ tests/                  pytest suite (synthetic miniature; `realdata` tests need
 
 The dataset is *Multivariate time series data of milling processes with varying tool wear and machine tools*, by Stiehl, Leibniz Universität Hannover, Mendeley Data V3, [doi:10.17632/zpxs87bjt8.3](https://doi.org/10.17632/zpxs87bjt8.3), **CC BY 4.0**. Its article is [doi:10.1016/j.dib.2023.109574](https://doi.org/10.1016/j.dib.2023.109574). The dataset is not redistributed here. Only about 120–220 of its 6,418 wear values are direct microscope measurements, and the files do not say which ones. Everything else is interpolated (see [E0](docs/E0_data_audit.md), [E9](docs/E9_label_robustness.md)).
 
-The previous version of this repository (AI4I and casting-defect notebooks) is kept at tag [`v0-legacy`](https://github.com/K40ut4r/IA_Industry4.0_CNN_MLP/tree/v0-legacy). [research.md](docs/research.md#legacy) explains why it was replaced.
+The previous version of this repository (AI4I and casting-defect notebooks) is kept at tag [`v0-legacy`](https://github.com/K40ut4r/MachinaIQ/tree/v0-legacy). [research.md](docs/research.md#legacy) explains why it was replaced.

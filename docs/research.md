@@ -137,7 +137,7 @@ MATWI (KU Leuven, images plus sensors, 17 tools) was selected first, to study im
 
 ## Legacy
 
-The previous version of this repository (an AI4I 2020 MLP and a Kaggle casting-defect CNN) is preserved at tag [`v0-legacy`](https://github.com/K40ut4r/IA_Industry4.0_CNN_MLP/tree/v0-legacy). It was removed for these reasons:
+The previous version of this repository (an AI4I 2020 MLP and a Kaggle casting-defect CNN) is preserved at tag [`v0-legacy`](https://github.com/K40ut4r/MachinaIQ/tree/v0-legacy). It was removed for these reasons:
 
 - The AI4I script kept the failure-mode columns (TWF, HDF, PWF, OSF, RNF) as inputs. Those columns define the `Machine failure` target, so the model was given the answer.
 - It used a random split and reported accuracy on a target with about 3% positives.

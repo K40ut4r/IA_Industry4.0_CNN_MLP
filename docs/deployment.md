@@ -12,8 +12,8 @@ The platform runs in Docker. It needs artifacts that are built once, from the ra
 ## 1. Research environment
 
 ```bash
-git clone https://github.com/K40ut4r/IA_Industry4.0_CNN_MLP.git
-cd IA_Industry4.0_CNN_MLP
+git clone https://github.com/K40ut4r/MachinaIQ.git
+cd MachinaIQ
 conda env create -f environment.yml
 conda activate machinaiq
 pip install -e ".[dev,ml,pipeline,explain,platform,dashboard]"
