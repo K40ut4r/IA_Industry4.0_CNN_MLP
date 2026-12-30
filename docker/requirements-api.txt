@@ -1,0 +1,16 @@
+# Generated from the machinaiq research environment (direct dependencies of the API); do not edit by hand.
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+h5py==3.16.0
+pyarrow==26.0.1
+PyYAML==6.0.5
+shap==0.51.0
+fastapi==0.170.1
+uvicorn==0.58.0
+pydantic==2.14.4
+starlette==1.11.2
+python-multipart==0.0.37
+prometheus-client==0.27.0

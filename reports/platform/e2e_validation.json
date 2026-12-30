@@ -1,0 +1,414 @@
+{
+  "project": "machinaiq-e2e",
+  "ports": {
+    "api": 8100,
+    "dashboard": 8601,
+    "grafana": 3101,
+    "prometheus": 9191
+  },
+  "duration_seconds": 18791,
+  "passed": 47,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "four services healthy from fresh volumes",
+      "passed": true,
+      "detail": {
+        "seconds": 74.2
+      }
+    },
+    {
+      "check": "12 bundles verified at startup",
+      "passed": true,
+      "detail": {
+        "health": {
+          "status": "ok",
+          "scenarios": 12,
+          "running_replays": 0,
+          "resumed_on_startup": [],
+          "rejected_on_startup": [],
+          "bundles_verified": 12,
+          "bundles_failed": []
+        }
+      }
+    },
+    {
+      "check": "no replay in a fresh store",
+      "passed": true
+    },
+    {
+      "check": "served bundles are the reference bundles",
+      "passed": true
+    },
+    {
+      "check": "dashboard answers",
+      "passed": true
+    },
+    {
+      "check": "LOMO-M1 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOMO-M2 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOMO-M3 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T1 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T2 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T3 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T4 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T5 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T6 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T7 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T8 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "LOTO-T9 equals the local reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "inference endpoints answer",
+      "passed": true,
+      "detail": {
+        "failed": []
+      }
+    },
+    {
+      "check": "no file name or label field in inference responses",
+      "passed": true,
+      "detail": {
+        "keys": {},
+        "text": []
+      }
+    },
+    {
+      "check": "no file name, run id or wear field in /metrics",
+      "passed": true
+    },
+    {
+      "check": "prediction on a training run is refused",
+      "passed": true
+    },
+    {
+      "check": "reference labels only on the evaluation path, marked as such",
+      "passed": true
+    },
+    {
+      "check": "unknown scenario -> 404",
+      "passed": true,
+      "detail": {
+        "got": 404
+      }
+    },
+    {
+      "check": "invalid config -> 422",
+      "passed": true,
+      "detail": {
+        "got": 422
+      }
+    },
+    {
+      "check": "unknown field -> 422",
+      "passed": true,
+      "detail": {
+        "got": 422
+      }
+    },
+    {
+      "check": "step size over the cap -> 422",
+      "passed": true,
+      "detail": {
+        "got": 422
+      }
+    },
+    {
+      "check": "path traversal in a run id -> (404, 422)",
+      "passed": true,
+      "detail": {
+        "got": 404
+      }
+    },
+    {
+      "check": "malformed run id -> 422",
+      "passed": true,
+      "detail": {
+        "got": 422
+      }
+    },
+    {
+      "check": "unknown report -> 404",
+      "passed": true,
+      "detail": {
+        "got": 404
+      }
+    },
+    {
+      "check": "unknown replay -> 404",
+      "passed": true,
+      "detail": {
+        "got": 404
+      }
+    },
+    {
+      "check": "step without a replay -> 409",
+      "passed": true,
+      "detail": {
+        "got": 409
+      }
+    },
+    {
+      "check": "stale replay id refused (409)",
+      "passed": true
+    },
+    {
+      "check": "8 concurrent step requests: 200 runs, none duplicated or skipped",
+      "passed": true,
+      "detail": {
+        "n": 200
+      }
+    },
+    {
+      "check": "interrupted replay verified and resumed after an API restart",
+      "passed": true,
+      "detail": {
+        "cursor": 1200
+      }
+    },
+    {
+      "check": "resumed replay finishes identical to the reference",
+      "passed": true,
+      "detail": {
+        "first": []
+      }
+    },
+    {
+      "check": "replays survive stop/start of the whole stack",
+      "passed": true,
+      "detail": {
+        "before": {
+          "LOTO-T1": 1,
+          "LOMO-M2": 2
+        }
+      }
+    },
+    {
+      "check": "tampered stored replay rejected, closed as integrity_failed, not resumed",
+      "passed": true,
+      "detail": {
+        "changed": "1",
+        "rejected": [
+          17
+        ]
+      }
+    },
+    {
+      "check": "corrupted bundle detected at startup (1 failed, 11 verified)",
+      "passed": true,
+      "detail": {
+        "out": [
+          "['LOTO-T3'] 11",
+          "refused: bundle LOTO-T3 does not match its manifest hash"
+        ]
+      }
+    },
+    {
+      "check": "corrupted bundle refused on load",
+      "passed": true
+    },
+    {
+      "check": "Prometheus scrapes the API",
+      "passed": true
+    },
+    {
+      "check": "6 alert rules loaded and healthy",
+      "passed": true
+    },
+    {
+      "check": "ReplayRejectedOnStartup alert fires after the tampered replay",
+      "passed": true,
+      "detail": {
+        "state": "firing"
+      }
+    },
+    {
+      "check": "Prometheus reports the rejected replay",
+      "passed": true
+    },
+    {
+      "check": "Prometheus replay counts agree with the API",
+      "passed": true,
+      "detail": {
+        "prometheus": "13",
+        "api": 13
+      }
+    },
+    {
+      "check": "Grafana serves the 3 provisioned dashboards",
+      "passed": true
+    },
+    {
+      "check": "all 36 Grafana panel queries are valid PromQL",
+      "passed": true,
+      "detail": {
+        "bad": []
+      }
+    },
+    {
+      "check": "resource snapshot recorded (idle and while replaying)",
+      "passed": true,
+      "detail": {
+        "replaying": {
+          "machinaiq-e2e-api-1": {
+            "cpu": "91.64%",
+            "mem": "438.4MiB / 7.65GiB"
+          },
+          "machinaiq-e2e-dashboard-1": {
+            "cpu": "0.44%",
+            "mem": "80.23MiB / 7.65GiB"
+          },
+          "machinaiq-e2e-prometheus-1": {
+            "cpu": "0.22%",
+            "mem": "84.28MiB / 7.65GiB"
+          },
+          "machinaiq-e2e-grafana-1": {
+            "cpu": "0.51%",
+            "mem": "209.7MiB / 7.65GiB"
+          }
+        }
+      }
+    }
+  ],
+  "seconds_to_healthy": 74.2,
+  "replay_seconds": {
+    "LOMO-M1": 196.4,
+    "LOMO-M2": 278.2,
+    "LOMO-M3": 176.5,
+    "LOTO-T1": 69.7,
+    "LOTO-T2": 169.9,
+    "LOTO-T3": 176.8,
+    "LOTO-T4": 249.3,
+    "LOTO-T5": 16622.3,
+    "LOTO-T6": 225.9,
+    "LOTO-T7": 32.2,
+    "LOTO-T8": 28.9,
+    "LOTO-T9": 32.0
+  },
+  "api_restart_seconds_with_1200_step_replay": 87.4,
+  "tampered_replay": 17,
+  "resources": {
+    "idle": {
+      "machinaiq-e2e-api-1": {
+        "cpu": "0.14%",
+        "mem": "355.2MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-dashboard-1": {
+        "cpu": "0.53%",
+        "mem": "78.98MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-prometheus-1": {
+        "cpu": "1.33%",
+        "mem": "84.11MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-grafana-1": {
+        "cpu": "0.51%",
+        "mem": "209.7MiB / 7.65GiB"
+      }
+    },
+    "replaying": {
+      "machinaiq-e2e-api-1": {
+        "cpu": "91.64%",
+        "mem": "438.4MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-dashboard-1": {
+        "cpu": "0.44%",
+        "mem": "80.23MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-prometheus-1": {
+        "cpu": "0.22%",
+        "mem": "84.28MiB / 7.65GiB"
+      },
+      "machinaiq-e2e-grafana-1": {
+        "cpu": "0.51%",
+        "mem": "209.7MiB / 7.65GiB"
+      }
+    },
+    "images": [
+      "machinaiq-api:0.1.0 1.27GB",
+      "machinaiq-dashboard:0.1.0 927MB",
+      "grafana/grafana:13.0.16 1.5GB",
+      "prom/prometheus:v3.17.0 401MB"
+    ],
+    "volumes": {
+      "machinaiq-e2e_evidence": "3.789MB",
+      "machinaiq-e2e_prometheus-data": "3.268MB",
+      "machinaiq-e2e_grafana-data": "50.66MB"
+    }
+  },
+  "notes": [
+    "replay_seconds are wall-clock. LOTO-T5 (16622 s) includes a 4 h 33 min host sleep (battery critical, 02:51:55-07:24:31 UTC+1, Windows Kernel-Power event 42/107); the replay continued after wake and matched the reference. Typical scenario times on this laptop: 29-278 s.",
+    "duration_seconds includes the same sleep.",
+    "Checked by hand in the browser (not scripted): all five dashboard pages load without errors; with the API container stopped the dashboard shows 'Platform API unavailable' (no traceback) and recovers when the API returns."
+  ]
+}

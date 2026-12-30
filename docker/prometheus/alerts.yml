@@ -1,0 +1,43 @@
+# Operational alerts. They describe the platform's health, not tool wear and not model accuracy.
+groups:
+  - name: machinaiq-platform
+    rules:
+      - alert: ApiDown
+        expr: up{job="machinaiq-api"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: The MachinaIQ API is not answering scrapes.
+
+      - alert: BundleVerificationFailed
+        expr: machinaiq_bundles{result="failed"} > 0 or increase(machinaiq_artifact_errors_total[5m]) > 0
+        labels: {severity: critical}
+        annotations:
+          summary: A model bundle or artifact did not match its manifest hash; affected scenarios are refused.
+
+      - alert: ReplayRejectedOnStartup
+        expr: machinaiq_startup_replays{outcome="rejected"} > 0
+        labels: {severity: warning}
+        annotations:
+          summary: A stored replay failed its integrity check at startup and was closed, not resumed.
+
+      - alert: UnexpectedServerErrors
+        expr: increase(machinaiq_errors_total{kind="unexpected"}[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: The API returned unexpected 5xx responses.
+
+      - alert: SlowReplaySteps
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(machinaiq_replay_step_duration_seconds_bucket[5m]))) > 0.5
+        for: 2m
+        labels: {severity: info}
+        annotations:
+          summary: 95th-percentile replay step latency is above 0.5 s.
+
+      - alert: InspectionRequestsOpen
+        expr: sum(machinaiq_inspection_queue_open) > 0
+        for: 1m
+        labels: {severity: info}
+        annotations:
+          summary: The decision rule has raised inspection requests that are still open (replay evidence).
