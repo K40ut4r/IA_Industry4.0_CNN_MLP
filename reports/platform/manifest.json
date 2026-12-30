@@ -1,0 +1,3608 @@
+{
+  "bundle_version": 1,
+  "mode": "replay of held-out folds; no model trained on all data is served",
+  "run_index": {
+    "path": "artifacts/platform/run_index.parquet",
+    "sha256": "a089b713b64cb445807945eff5c28ca62f1b3db3430e571defd754892d086a0e",
+    "columns": [
+      "filename",
+      "machine",
+      "tool",
+      "run",
+      "cumulated_tool_contact_time",
+      "layer"
+    ],
+    "labels_included": false
+  },
+  "inputs_sha256": {
+    "data/processed/features.parquet": "fc7f612197e0b5dc25f50b2dbb2cea082fc2890fa0273525adce69a335f594ef",
+    "data/processed/e1_predictions.parquet": "e3ab1f2ab9deaebd2c83ac1b1c958f41e64ff64b2c0375ff507680de8e94fef0",
+    "data/processed/e6_scores.parquet": "f4714eaf9f366e850e2d1483b27b5c28e943bcc3aa0aa765fc42ac21c1b7a880",
+    "data/processed/e10_nested_predictions.parquet": "b59d410ca1e032aca1514c02a3bf83a617c69a8b36a75cdf471f563e5aa96e3f",
+    "reports/e10/quantiles.csv": "e2e6233c9f96f67d9c4e2c41446786463612c23248c971f92b3a1566503ee363",
+    "src/machinaiq/features/signal.py": "a691d1857c95def17d69370253f43bdb6e1fc31999f4c2cb80ac6c3b610abacf"
+  },
+  "e1_tolerance": 1e-09,
+  "scenarios": [
+    {
+      "scenario": {
+        "scenario_id": "LOMO-M1",
+        "protocol": "leave_one_machine_out",
+        "fold": "M1",
+        "fold_index": 0,
+        "train_tools": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          1,
+          2,
+          3
+        ],
+        "train_machines": [
+          2,
+          3
+        ],
+        "held_out_machines": [
+          1
+        ],
+        "n_train_runs": 4562,
+        "n_held_out_runs": 1856,
+        "replay_tool_order": [
+          1,
+          2,
+          3
+        ],
+        "calibration_tool_options": [
+          1,
+          2,
+          3
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_only",
+        "inputs": [
+          "cumulated_tool_contact_time"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.6299820020910051,
+          "cv_tools": 0.6072036983031607
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "naive_tools",
+          "unfamiliar": "cross_machine"
+        },
+        "calibration_tools": {
+          "cross_machine": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "naive_tools": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              56.439649
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              56.439649
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              33.726845,
+              56.439649
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              33.726845,
+              56.439649
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              2.867238
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              2.867238
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              15.62069
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              24.37931
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              25.699403
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              25.699403
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              22.888983,
+              25.699403
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              22.888983,
+              25.699403
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              7.005471
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              7.005471
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              9.413793
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              11.827586
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOMO-M1.joblib",
+        "sha256": "7ca1918e73dbc4f617918310b28805e3688ec83916866072d13e6283d0c4f28a",
+        "bytes": 7935974
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOMO-M2",
+        "protocol": "leave_one_machine_out",
+        "fold": "M2",
+        "fold_index": 1,
+        "train_tools": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          4,
+          5,
+          6
+        ],
+        "train_machines": [
+          1,
+          3
+        ],
+        "held_out_machines": [
+          2
+        ],
+        "n_train_runs": 3634,
+        "n_held_out_runs": 2784,
+        "replay_tool_order": [
+          4,
+          5,
+          6
+        ],
+        "calibration_tool_options": [
+          4,
+          5,
+          6
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_only",
+        "inputs": [
+          "cumulated_tool_contact_time"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5817961277741376,
+          "cv_tools": 0.576953200943176
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "naive_tools",
+          "unfamiliar": "cross_machine"
+        },
+        "calibration_tools": {
+          "cross_machine": [
+            1,
+            2,
+            3,
+            7,
+            8,
+            9
+          ],
+          "naive_tools": [
+            1,
+            2,
+            3,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              62.09564
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              62.09564
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              36.61521,
+              62.09564
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              36.61521,
+              62.09564
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              6.523291
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              6.523291
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              38.068966
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              50.111111
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              29.866928
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              29.866928
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              20.871037,
+              29.866928
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              20.871037,
+              29.866928
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              5.391973
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              5.391973
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              10.793103
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              13.310345
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 5.684341886080802e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOMO-M2.joblib",
+        "sha256": "027536c34bd34d359873c68f1045fa5fd6e10e850ef8f0a0691158ace64106c6",
+        "bytes": 6905867
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOMO-M3",
+        "protocol": "leave_one_machine_out",
+        "fold": "M3",
+        "fold_index": 2,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "held_out_tools": [
+          7,
+          8,
+          9
+        ],
+        "train_machines": [
+          1,
+          2
+        ],
+        "held_out_machines": [
+          3
+        ],
+        "n_train_runs": 4640,
+        "n_held_out_runs": 1778,
+        "replay_tool_order": [
+          7,
+          8,
+          9
+        ],
+        "calibration_tool_options": [
+          7,
+          8,
+          9
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_only",
+        "inputs": [
+          "cumulated_tool_contact_time"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.6020254306079987,
+          "cv_tools": 0.5913719659738546
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "naive_tools",
+          "unfamiliar": "cross_machine"
+        },
+        "calibration_tools": {
+          "cross_machine": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "naive_tools": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              44.493115
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              44.493115
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              18.025309,
+              37.806543,
+              44.493115
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              18.025309,
+              37.806543,
+              44.493115
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              5.091772
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              5.091772
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              25.793103
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "cross_machine",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              32.413793
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              26.901605
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              26.901605
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              13.342189,
+              14.145866,
+              26.901605
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              13.342189,
+              14.145866,
+              26.901605
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              8.821903
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              8.821903
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              12.896552
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "naive_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              15.0
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 5.684341886080802e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOMO-M3.joblib",
+        "sha256": "167cebf003a98d748049ececa6d291ef65f2e7dbfd94d3f698c9f0b88618e4ac",
+        "bytes": 7951664
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T1",
+        "protocol": "leave_one_tool_out",
+        "fold": "T1",
+        "fold_index": 0,
+        "train_tools": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          1
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          1
+        ],
+        "n_train_runs": 5809,
+        "n_held_out_runs": 609,
+        "replay_tool_order": [
+          1
+        ],
+        "calibration_tool_options": [
+          1
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.6418738611937684,
+          "cv_tools": 0.6146789483310965
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              25.015881
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              25.015881
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              14.460808,
+              17.878099,
+              25.015881
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              14.460808,
+              17.878099,
+              25.015881
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              7.204098
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              7.204098
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              10.862069
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              13.931034
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T1.joblib",
+        "sha256": "971d7c0c24e9b75a98cf07d5e42edd1c71a9bf575f8dec46effab24b440c9ac9",
+        "bytes": 9726154
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T2",
+        "protocol": "leave_one_tool_out",
+        "fold": "T2",
+        "fold_index": 1,
+        "train_tools": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          2
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          1
+        ],
+        "n_train_runs": 5809,
+        "n_held_out_runs": 609,
+        "replay_tool_order": [
+          2
+        ],
+        "calibration_tool_options": [
+          2
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.6370357714841363,
+          "cv_tools": 0.621129295859517
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              40.343373
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              40.343373
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              17.500514,
+              17.958861,
+              40.343373
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              17.500514,
+              17.958861,
+              40.343373
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              6.382281
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              6.382281
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              13.310345
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              22.586207
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T2.joblib",
+        "sha256": "5500d7fc998974e0b26e6f28df0632ae275d1947ac54cfbad59f4bb5327d6be7",
+        "bytes": 9785158
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T3",
+        "protocol": "leave_one_tool_out",
+        "fold": "T3",
+        "fold_index": 2,
+        "train_tools": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          3
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          1
+        ],
+        "n_train_runs": 5780,
+        "n_held_out_runs": 638,
+        "replay_tool_order": [
+          3
+        ],
+        "calibration_tool_options": [
+          3
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5919760280997057,
+          "cv_tools": 0.6085560176118785
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              28.514234
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              28.514234
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              13.448291,
+              17.57844,
+              28.514234
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              13.448291,
+              17.57844,
+              28.514234
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              9.317746
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              9.317746
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              13.689655
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              15.448276
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 5.684341886080802e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T3.joblib",
+        "sha256": "7df7f19d8cd68b3446b8694c7e1b5990e639b5d6febf89b509205fb8fbae5b74",
+        "bytes": 9732631
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T4",
+        "protocol": "leave_one_tool_out",
+        "fold": "T4",
+        "fold_index": 3,
+        "train_tools": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          4
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          2
+        ],
+        "n_train_runs": 5490,
+        "n_held_out_runs": 928,
+        "replay_tool_order": [
+          4
+        ],
+        "calibration_tool_options": [
+          4
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5504709457815401,
+          "cv_tools": 0.5878141859312543
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              28.640914
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              28.640914
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              9.84558,
+              17.385802,
+              28.640914
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              9.84558,
+              17.385802,
+              28.640914
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              8.381063
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              8.381063
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              12.37931
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              14.551724
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T4.joblib",
+        "sha256": "d2f479d970792bfa8f0470bcb8e3e51f039196f50bdfa956d5aab9a313063ce2",
+        "bytes": 9471486
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T5",
+        "protocol": "leave_one_tool_out",
+        "fold": "T5",
+        "fold_index": 4,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          5
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          2
+        ],
+        "n_train_runs": 5490,
+        "n_held_out_runs": 928,
+        "replay_tool_order": [
+          5
+        ],
+        "calibration_tool_options": [
+          5
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5719344386507448,
+          "cv_tools": 0.5866024928500013
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              31.286769
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              31.286769
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              11.995832,
+              19.815046,
+              31.286769
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              11.995832,
+              19.815046,
+              31.286769
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              4.336846
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              4.336846
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              10.862069
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              14.689655
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 5.684341886080802e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T5.joblib",
+        "sha256": "65a1482cb6c966494ef56db23c3e77c60f7086932d0822803dd709011733b82d",
+        "bytes": 9427058
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T6",
+        "protocol": "leave_one_tool_out",
+        "fold": "T6",
+        "fold_index": 5,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          6
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          2
+        ],
+        "n_train_runs": 5490,
+        "n_held_out_runs": 928,
+        "replay_tool_order": [
+          6
+        ],
+        "calibration_tool_options": [
+          6
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5480701406334694,
+          "cv_tools": 0.5890018357646102
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              29.158613
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              29.158613
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              15.597272,
+              17.151872,
+              29.158613
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              15.597272,
+              17.151872,
+              29.158613
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              5.340777
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              5.340777
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              10.724138
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              13.965517
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T6.joblib",
+        "sha256": "20174bad0ff6cd9812cc69f7fd4c5eac34c6b7a3786d0b9e0f9212822fde680a",
+        "bytes": 9539954
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T7",
+        "protocol": "leave_one_tool_out",
+        "fold": "T7",
+        "fold_index": 6,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "held_out_tools": [
+          7
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          3
+        ],
+        "n_train_runs": 5809,
+        "n_held_out_runs": 609,
+        "replay_tool_order": [
+          7
+        ],
+        "calibration_tool_options": [
+          7
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.5925036938488031,
+          "cv_tools": 0.5908793372724946
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              33.597948
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              33.597948
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              15.399351,
+              32.866014,
+              33.597948
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              15.399351,
+              32.866014,
+              33.597948
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              5.342287
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              5.342287
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              12.310345
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              14.310345
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T7.joblib",
+        "sha256": "6d0e93a2994e71263dc0c03c55d5391dd8cb2b091ed64b84b57d6359497ee6b5",
+        "bytes": 9795329
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T8",
+        "protocol": "leave_one_tool_out",
+        "fold": "T8",
+        "fold_index": 7,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "held_out_tools": [
+          8
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          3
+        ],
+        "n_train_runs": 5858,
+        "n_held_out_runs": 560,
+        "replay_tool_order": [
+          8
+        ],
+        "calibration_tool_options": [
+          8
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.587666173792093,
+          "cv_tools": 0.588697623769433
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              35.292169
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              35.292169
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              17.059939,
+              34.126113,
+              35.292169
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              17.059939,
+              34.126113,
+              35.292169
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              6.360176
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              6.360176
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              14.448276
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              21.517241
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T8.joblib",
+        "sha256": "6d9d5c8f18c1efaa9f77fef56ae50ad1b547aa1b81c319283e1d32307a8a73e4",
+        "bytes": 9865719
+      }
+    },
+    {
+      "scenario": {
+        "scenario_id": "LOTO-T9",
+        "protocol": "leave_one_tool_out",
+        "fold": "T9",
+        "fold_index": 8,
+        "train_tools": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "held_out_tools": [
+          9
+        ],
+        "train_machines": [
+          1,
+          2,
+          3
+        ],
+        "held_out_machines": [
+          3
+        ],
+        "n_train_runs": 5809,
+        "n_held_out_runs": 609,
+        "replay_tool_order": [
+          9
+        ],
+        "calibration_tool_options": [
+          9
+        ]
+      },
+      "model": {
+        "name": "random_forest",
+        "input_set": "force",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 5,
+          "max_features": 0.5
+        },
+        "seed": 42,
+        "n_jobs": 1,
+        "n_features": 22
+      },
+      "time_model": {
+        "name": "time_per_machine",
+        "inputs": [
+          "cumulated_tool_contact_time",
+          "machine"
+        ]
+      },
+      "feature_schema": {
+        "model": [
+          "force_xy__hf_rel",
+          "force_xy__kurt",
+          "force_xy__log_power",
+          "force_xy__mean",
+          "force_xy__p05",
+          "force_xy__p50",
+          "force_xy__p95",
+          "force_xy__rev1_rel",
+          "force_xy__rms",
+          "force_xy__skew",
+          "force_xy__std",
+          "force_xy__tooth1_rel",
+          "force_xy__tooth2_rel",
+          "force_xy__tooth3_rel",
+          "force_z__kurt",
+          "force_z__mean",
+          "force_z__p05",
+          "force_z__p50",
+          "force_z__p95",
+          "force_z__rms",
+          "force_z__skew",
+          "force_z__std"
+        ],
+        "familiarity": [
+          "ctrl_deviation_xy__kurt",
+          "ctrl_deviation_xy__mean",
+          "ctrl_deviation_xy__p05",
+          "ctrl_deviation_xy__p50",
+          "ctrl_deviation_xy__p95",
+          "ctrl_deviation_xy__rms",
+          "ctrl_deviation_xy__skew",
+          "ctrl_deviation_xy__std",
+          "ctrl_torque_spindle__kurt",
+          "ctrl_torque_spindle__log_power",
+          "ctrl_torque_spindle__mean",
+          "ctrl_torque_spindle__p05",
+          "ctrl_torque_spindle__p50",
+          "ctrl_torque_spindle__p95",
+          "ctrl_torque_spindle__rev1_rel",
+          "ctrl_torque_spindle__rms",
+          "ctrl_torque_spindle__skew",
+          "ctrl_torque_spindle__std"
+        ],
+        "n_model": 22,
+        "n_familiarity": 18
+      },
+      "familiarity": {
+        "detector": "isolation_forest",
+        "input_set": "controller",
+        "params": {
+          "if_n_estimators": 200,
+          "seed": 42,
+          "quantile": 0.95
+        },
+        "thresholds": {
+          "inner_tool": 0.596267574552851,
+          "cv_tools": 0.5856853053251156
+        },
+        "primary_threshold_mode": "cv_tools",
+        "first_layer_share": 0.5
+      },
+      "intervals": {
+        "sources": {
+          "familiar": "nested_tools",
+          "unfamiliar": "nested_tools"
+        },
+        "calibration_tools": {
+          "nested_tools": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "config": {
+          "sigma_floor": 1.0,
+          "band_edges": [
+            50,
+            100
+          ],
+          "band_min_layers": 3,
+          "band_min_tools": 3,
+          "alphas": [
+            0.1,
+            0.2
+          ],
+          "methods": [
+            "abs",
+            "band",
+            "norm",
+            "qrf"
+          ]
+        },
+        "quantiles": [
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.1,
+            "q": [
+              28.87894
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "abs",
+            "alpha": 0.2,
+            "q": [
+              28.87894
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.1,
+            "q": [
+              14.587659,
+              18.238828,
+              28.87894
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "band",
+            "alpha": 0.2,
+            "q": [
+              14.587659,
+              18.238828,
+              28.87894
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.1,
+            "q": [
+              6.321182
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "norm",
+            "alpha": 0.2,
+            "q": [
+              6.321182
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.1,
+            "q": [
+              10.62069
+            ],
+            "matches_e10": true
+          },
+          {
+            "source": "nested_tools",
+            "method": "qrf",
+            "alpha": 0.2,
+            "q": [
+              13.62069
+            ],
+            "matches_e10": true
+          }
+        ],
+        "formal_guarantee": false
+      },
+      "policy": {
+        "primary": {
+          "method": "abs",
+          "alpha": 0.1
+        },
+        "margins": [
+          0.0,
+          10.0
+        ],
+        "calibration_layers": 8,
+        "selections": [
+          "e6_cv_tools",
+          "e6_inner_tool",
+          "never_alarm",
+          "always_alarm"
+        ],
+        "alarm": {
+          "input_set": "controller",
+          "detector": "isolation_forest",
+          "first_layer_share": 0.5
+        },
+        "threshold_um": 100.0
+      },
+      "evidence": {
+        "e1": "reports/e1/fold_metrics.csv",
+        "e6": "reports/e6/fold_metrics.csv",
+        "e8": "docs/E8_early_recalibration.md",
+        "e10": "docs/E10_intervals_inspection.md"
+      },
+      "verification": {
+        "e1_rf_max_abs_diff": 2.842170943040401e-14,
+        "e1_time_max_abs_diff": 0.0,
+        "e6_inner_tool_max_abs_score_diff": 0.0,
+        "e6_inner_tool_threshold_diff": 0.0,
+        "e6_cv_tools_max_abs_score_diff": 0.0,
+        "e6_cv_tools_threshold_diff": 0.0,
+        "e10_quantiles_match": true
+      },
+      "bundle": {
+        "path": "artifacts/platform/LOTO-T9.joblib",
+        "sha256": "5be6fd6f15c078f767e63043cc82a714d9a94d7ac03fdfe481a058447c1b00c9",
+        "bytes": 9776041
+      }
+    }
+  ]
+}

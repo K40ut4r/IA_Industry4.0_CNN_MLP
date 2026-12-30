@@ -1348,3 +1348,150 @@ stages:
       hash: md5
       md5: f2e534e506d30f17bf0adad6ca7b75ca
       size: 149626
+  platform_artifacts:
+    cmd: python -m machinaiq.pipelines.platform_artifacts
+    deps:
+    - path: data/processed/e10_nested_predictions.parquet
+      hash: md5
+      md5: 74ab92f03e0f05e53b02df0b1ba8643e
+      size: 223498
+    - path: data/processed/e1_predictions.parquet
+      hash: md5
+      md5: 3d8bbe9c012da54ca79270317d4aabe1
+      size: 1448251
+    - path: data/processed/e6_scores.parquet
+      hash: md5
+      md5: 935fa379c2a2758faeb5ade1e8389e3b
+      size: 2507577
+    - path: data/processed/features.parquet
+      hash: md5
+      md5: 1d4a43b2e896e362400a6354a1febe8a
+      size: 2310794
+    - path: reports/e10/quantiles.csv
+      hash: md5
+      md5: 6214f3276200b58e0001e447225e5495
+      size: 22512
+    - path: src/machinaiq/analysis/intervals.py
+      hash: md5
+      md5: d98e968ddc71e1821a01fecf0a5c85f4
+      size: 14962
+    - path: src/machinaiq/features/signal.py
+      hash: md5
+      md5: 78e9abfc5d41dc8670fac403b7fb8fad
+      size: 4832
+    - path: src/machinaiq/models/classical.py
+      hash: md5
+      md5: 469a9550b322bccea11d5e2365991415
+      size: 2834
+    - path: src/machinaiq/models/novelty.py
+      hash: md5
+      md5: 3dd9524337a9d088d8c2d4cf1086e478
+      size: 2418
+    - path: src/machinaiq/pipelines/e6_unfamiliar.py
+      hash: md5
+      md5: d842da061a73a54f9d6535a56109a57e
+      size: 9698
+    - path: src/machinaiq/pipelines/platform_artifacts.py
+      hash: md5
+      md5: 53016f89929938a667b0265a17e1738e
+      size: 13746
+    - path: src/machinaiq/serving/contract.py
+      hash: md5
+      md5: 635806aa9a1f85d3bc8bd8c90b706231
+      size: 3599
+    params:
+      params.yaml:
+        e1.models.random_forest:
+          n_estimators: 300
+          min_samples_leaf: 5
+          max_features: 0.5
+        e1.seed: 42
+        e10:
+          base:
+            model: random_forest
+            input_set: force
+          time_models:
+            leave_one_tool_out:
+            - time_per_machine
+            - time+machine
+            leave_one_machine_out:
+            - time_only
+            - time
+          alphas:
+          - 0.1
+          - 0.2
+          methods:
+          - abs
+          - band
+          - norm
+          - qrf
+          - cv_plus
+          - cv_plus_clipped
+          sigma_floor: 1.0
+          band_edges:
+          - 50
+          - 100
+          band_min_layers: 3
+          band_min_tools: 3
+          eval_band_edges:
+          - 50
+          - 100
+          repro_tol: 1e-09
+          n_jobs: 6
+          n_boot: 2000
+          seed: 42
+          label_draws: 100
+          label_methods:
+          - abs
+          - band
+          - qrf
+          policy:
+            primary:
+              method: abs
+              alpha: 0.1
+            margins:
+            - 0.0
+            - 10.0
+            calibration_layers: 8
+            selections:
+            - e6_cv_tools
+            - e6_inner_tool
+            - never_alarm
+            - always_alarm
+            alarm:
+              input_set: controller
+              detector: isolation_forest
+              first_layer_share: 0.5
+        e6:
+          protocols:
+          - leave_one_tool_out
+          - leave_one_machine_out
+          input_sets:
+          - force
+          - controller
+          - both
+          detectors:
+          - mahalanobis
+          - knn
+          - isolation_forest
+          threshold_modes:
+          - inner_tool
+          - cv_tools
+          quantile: 0.95
+          knn_k: 10
+          if_n_estimators: 200
+          seed: 42
+        platform:
+          e1_tol: 1e-09
+          compress: 3
+          n_jobs: 4
+    outs:
+    - path: artifacts/platform
+      hash: md5
+      md5: d5bd5f9eb428d7d46bf20349564aac30.dir
+      size: 110018394
+      nfiles: 13
+    - path: reports/platform/manifest.json
+      hash: md5
+      md5: 889455f53d75a658516f47f8c176eb92
+      size: 88106

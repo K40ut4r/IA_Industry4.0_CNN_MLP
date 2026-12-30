@@ -77,6 +77,13 @@ e8:
   # 12, 16 and 20 were added after the first run, to see how much of a tool life must be measured.
   n_layers: [1, 2, 4, 8, 12, 16, 20, all]
 
+platform:
+  # Replay platform artifacts (one bundle per evaluated fold). Every other setting is taken from the
+  # e1, e6 and e10 blocks so the platform cannot drift from the experiments.
+  e1_tol: 1.0e-9    # max abs difference to the saved E1 predictions, um
+  compress: 3       # joblib compression level of the bundles
+  n_jobs: 4
+
 e10:
   # Cross-fitted, tool-level calibrated intervals around the E1 Random Forest (force) and an inspection
   # policy. Fixed before running (design reviewed 2026-12-29). No interval carries a formal

@@ -404,3 +404,29 @@ stages:
           cache: false
       - reports/e10/trajectories.png:
           cache: false
+
+  platform_artifacts:
+    cmd: python -m machinaiq.pipelines.platform_artifacts
+    deps:
+      - data/processed/features.parquet
+      - data/processed/e1_predictions.parquet
+      - data/processed/e6_scores.parquet
+      - data/processed/e10_nested_predictions.parquet
+      - reports/e10/quantiles.csv
+      - src/machinaiq/pipelines/platform_artifacts.py
+      - src/machinaiq/serving/contract.py
+      - src/machinaiq/pipelines/e6_unfamiliar.py
+      - src/machinaiq/models/classical.py
+      - src/machinaiq/models/novelty.py
+      - src/machinaiq/analysis/intervals.py
+      - src/machinaiq/features/signal.py
+    params:
+      - platform
+      - e1.models.random_forest
+      - e1.seed
+      - e6
+      - e10
+    outs:
+      - artifacts/platform
+      - reports/platform/manifest.json:
+          cache: false
